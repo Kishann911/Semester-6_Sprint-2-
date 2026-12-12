@@ -1,0 +1,2 @@
+STQA case study #4 - Automation Exercise
+This file is uploaded by ContactUsTests to verify the file-upload field of the Contact Us form.

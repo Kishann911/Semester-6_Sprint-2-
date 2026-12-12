@@ -1,0 +1,123 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timeout(time: 30, unit: 'MINUTES')
+    }
+
+    parameters {
+        choice(
+            name: 'SUITE',
+            choices: ['suites/smoke.xml', 'suites/regression.xml', 'suites/api.xml', 'suites/testng.xml'],
+            description: 'TestNG suite XML to execute'
+        )
+        choice(
+            name: 'BROWSER',
+            choices: ['chrome', 'firefox', 'edge'],
+            description: 'Target browser for Selenium UI tests'
+        )
+        booleanParam(
+            name: 'HEADLESS',
+            defaultValue: true,
+            description: 'Run browsers in headless mode'
+        )
+        string(
+            name: 'THREADS',
+            defaultValue: '3',
+            description: 'Parallel TestNG thread count'
+        )
+        booleanParam(
+            name: 'RUN_CYPRESS',
+            defaultValue: true,
+            description: 'Execute the Cypress E2E scenario'
+        )
+        booleanParam(
+            name: 'RUN_JMETER',
+            defaultValue: true,
+            description: 'Execute the 3 JMeter load test scenarios (requires jmeter on agent PATH)'
+        )
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'chmod +x mvnw'
+            }
+        }
+
+        stage('Build & Compile') {
+            steps {
+                sh './mvnw test-compile'
+            }
+        }
+
+        stage('Selenium UI & REST Assured API Tests') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    sh """
+                        ./mvnw test \
+                          -DsuiteXmlFile=${params.SUITE} \
+                          -Dbrowser=${params.BROWSER} \
+                          -Dheadless=${params.HEADLESS} \
+                          -Dthreads=${params.THREADS}
+                    """
+                }
+            }
+        }
+
+        stage('Cypress E2E Test') {
+            when {
+                expression { return params.RUN_CYPRESS }
+            }
+            steps {
+                dir('cypress') {
+                    sh 'npm ci --no-audit --no-fund'
+                    sh 'npx cypress run'
+                }
+            }
+        }
+
+        stage('JMeter Load Tests') {
+            when {
+                expression { return params.RUN_JMETER }
+            }
+            steps {
+                dir('jmeter') {
+                    sh '''
+                        if ! command -v jmeter >/dev/null 2>&1; then
+                          echo "JMeter CLI not found on PATH; skipping execution. Install Apache JMeter 5.6+ on the agent to run load scenarios."
+                          exit 0
+                        fi
+
+                        rm -rf results report-browse report-search report-stress
+                        mkdir -p results
+
+                        jmeter -n -t 01_browse_storefront_load.jmx -Jusers=5 -JrampUp=10 -Jloops=1 \
+                          -l results/01_browse.jtl -e -o report-browse
+
+                        jmeter -n -t 02_search_product_api_load.jmx -Jusers=5 -JrampUp=10 -Jloops=2 \
+                          -l results/02_search.jtl -e -o report-search
+
+                        jmeter -n -t 03_catalog_and_auth_api_stress.jmx -Jusers=5 -JrampUp=10 -Jloops=2 \
+                          -l results/03_stress.jtl -e -o report-stress
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'target/surefire-reports/junitreports/*.xml'
+            archiveArtifacts artifacts: 'target/extent-report/**, target/screenshots/**, target/surefire-reports/**, cypress/cypress/screenshots/**, jmeter/results/**, jmeter/report-*/**',
+                             allowEmptyArchive: true
+            // Optional: if the Jenkins HTML Publisher Plugin is installed, uncomment to render ExtentReports inline:
+            // publishHTML(target: [allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,
+            //     reportDir: 'target/extent-report', reportFiles: 'AutomationExercise-Report.html',
+            //     reportName: 'Extent Report'])
+        }
+    }
+}

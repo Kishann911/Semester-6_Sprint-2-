@@ -1,0 +1,611 @@
+{
+ "_note": "ILLUSTRATIVE, SYNTHETIC knowledge base written for this case study. Scheme names, rates, limits and dates are invented for teaching and are NOT official government information.",
+ "chunks": [
+  {
+   "id": "C01",
+   "title": "Biofloc scheme 2025-26: overview",
+   "status": "active",
+   "scheme": "Biofloc Support Scheme 2025-26",
+   "facts": [
+    "BF_RATE"
+   ],
+   "text": "The Biofloc Support Scheme 2025-26 helps fish farmers set up biofloc units. The subsidy is 40 percent of the approved unit cost for general farmers and 60 percent for women, SC and ST farmers. The unit cost ceiling is Rs 7.5 lakh per biofloc unit."
+  },
+  {
+   "id": "C02",
+   "title": "Biofloc scheme 2025-26: eligibility and limits",
+   "status": "active",
+   "scheme": "Biofloc Support Scheme 2025-26",
+   "facts": [
+    "BF_AREA",
+    "BF_ONEUNIT"
+   ],
+   "text": "Eligibility and limits for biofloc units. The maximum pond or tank area that can be supported is 0.1 hectare per beneficiary. Only one biofloc unit is allowed per family. The farmer must own the land or hold a lease of at least 7 years."
+  },
+  {
+   "id": "C03",
+   "title": "Biofloc scheme 2025-26: application process",
+   "status": "active",
+   "scheme": "Biofloc Support Scheme 2025-26",
+   "facts": [
+    "BF_DEADLINE",
+    "BF_DOCS"
+   ],
+   "text": "Application process. Apply online through the district fisheries office portal. The application deadline is 31 March 2027. Attach Aadhaar, land or lease papers, a bank passbook and the project estimate."
+  },
+  {
+   "id": "C04",
+   "title": "Biofloc scheme 2025-26: subsidy FAQ",
+   "status": "active",
+   "scheme": "Biofloc Support Scheme 2025-26",
+   "facts": [
+    "BF_RATE",
+    "BF_INSTAL"
+   ],
+   "text": "Subsidy FAQ. How much subsidy do I get for a biofloc unit? 40 percent of the unit cost, or 60 percent for women, SC and ST farmers. The subsidy is released in two instalments: 50 percent after the tanks are built and 50 percent after the first harvest."
+  },
+  {
+   "id": "C05",
+   "title": "Old 2022 biofloc scheme (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "Biofloc Promotion Scheme 2022",
+   "facts": [],
+   "text": "Biofloc Promotion Scheme 2022. Subsidy of 50 percent for all farmers for biofloc units. Maximum pond area 0.2 hectare. Application deadline 30 September 2022. This scheme has been withdrawn."
+  },
+  {
+   "id": "C06",
+   "title": "Old 2022 biofloc scheme FAQ (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "Biofloc Promotion Scheme 2022",
+   "facts": [],
+   "text": "FAQ for the 2022 biofloc subsidy. What is the deadline to apply? 30 September 2022. Is there a maximum area? Yes, 0.2 hectare per farmer. The subsidy is released in one instalment."
+  },
+  {
+   "id": "C07",
+   "title": "Biofloc tank design",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "BF_TANK"
+   ],
+   "text": "Biofloc tank design. Circular tanks of 4 to 6 metre diameter and 1.2 metre depth work well. Use a centre drain, 24 hour aeration and a backup generator. A typical biofloc unit has seven tanks."
+  },
+  {
+   "id": "C08",
+   "title": "Biofloc water and floc management",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "BF_CN",
+    "FLOC_VOL"
+   ],
+   "text": "Biofloc water management. Keep the carbon to nitrogen ratio near 15 to 1 by adding molasses. Measure floc volume with an Imhoff cone every day and keep it between 15 and 25 millilitres per litre."
+  },
+  {
+   "id": "C09",
+   "title": "Pond renovation subsidy 2025-26",
+   "status": "active",
+   "scheme": "Pond Renovation Scheme 2025-26",
+   "facts": [
+    "PR_RATE"
+   ],
+   "text": "Pond renovation subsidy. Desilting and bund repair of existing ponds get a subsidy of 25 percent of the cost, up to Rs 1 lakh per hectare, under the Pond Renovation Scheme 2025-26."
+  },
+  {
+   "id": "C10",
+   "title": "Old 2023 pond renovation scheme (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "Pond Renovation Scheme 2023",
+   "facts": [],
+   "text": "Pond Renovation Scheme 2023. Subsidy of 20 percent of the renovation cost, up to Rs 60,000 per hectare. This scheme has been withdrawn and replaced."
+  },
+  {
+   "id": "C11",
+   "title": "Cage culture in Chilika",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "CAGE_PERMIT"
+   ],
+   "text": "Cage culture in Chilika lagoon needs prior written permission from the lagoon authority and the district fisheries officer. Cages are not allowed in bird sanctuary zones or navigation channels."
+  },
+  {
+   "id": "C12",
+   "title": "Group accident insurance for fishers",
+   "status": "active",
+   "scheme": "Fisher Insurance 2025",
+   "facts": [
+    "INS_COVER"
+   ],
+   "text": "Group accident insurance for registered fishers. The government pays the full premium. Cover is Rs 5 lakh for death or permanent disability and Rs 2.5 lakh for partial disability."
+  },
+  {
+   "id": "C13",
+   "title": "Kisan Credit Card for fish farmers",
+   "status": "active",
+   "scheme": "KCC Fisheries",
+   "facts": [
+    "KCC_LIMIT",
+    "KCC_INTEREST"
+   ],
+   "text": "Kisan Credit Card for fish farmers gives working capital for feed, seed and electricity. The credit limit is up to Rs 2 lakh without collateral. Farmers who repay on time pay an effective interest of 4 percent a year."
+  },
+  {
+   "id": "C14",
+   "title": "Feed management for pond fish",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "FEED_RATE"
+   ],
+   "text": "Feed management. Feed fingerlings 5 percent of body weight per day, split into two or three meals. Reduce to 2 to 3 percent for grown fish. Stop feeding when fish stop eating or when oxygen is low in the morning."
+  },
+  {
+   "id": "C15",
+   "title": "Feed storage and FCR",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "FEED_STORAGE",
+    "FEED_FCR"
+   ],
+   "text": "Store feed bags off the floor in a dry, shaded room below 25 degrees Celsius and use them within 3 months. A good feed conversion ratio is between 1.2 and 1.5. A higher FCR means feed is being wasted."
+  },
+  {
+   "id": "C16",
+   "title": "Choosing pellet size",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "FEED_PELLET"
+   ],
+   "text": "Pellet size should match mouth size. Use crumbles below 1 mm for fry, 2 mm pellets for fingerlings and 3 to 4 mm pellets for table-size fish."
+  },
+  {
+   "id": "C17",
+   "title": "White spot disease in shrimp",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "WSSV_SIGNS",
+    "WSSV_REPORT"
+   ],
+   "text": "White spot disease in shrimp shows white spots on the shell, reddish body and sudden death. There is no cure. Stop water exchange and report the outbreak to the district fisheries office within 24 hours."
+  },
+  {
+   "id": "C18",
+   "title": "Red spot disease (EUS) in carp",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "EUS_TREAT"
+   ],
+   "text": "Red spot disease or epizootic ulcerative syndrome causes deep red ulcers on carp in winter. Apply lime at 200 kilograms per hectare and improve water quality. Remove dead fish quickly."
+  },
+  {
+   "id": "C19",
+   "title": "Disease control and dissolved oxygen",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "DO_LEVEL"
+   ],
+   "text": "Disease control starts with water quality. Keep dissolved oxygen above 5 milligrams per litre. Low oxygen in early morning stresses fish and makes disease more likely. Use aerators at night in summer."
+  },
+  {
+   "id": "C20",
+   "title": "Fish lice (Argulus)",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "ARGULUS"
+   ],
+   "text": "Fish lice, called Argulus, are small flat parasites visible on the skin and fins. Treat the pond with an approved anti-parasitic drug under the advice of a fisheries officer and dry the pond bottom between crops."
+  },
+  {
+   "id": "C21",
+   "title": "Banned antibiotics in aquaculture",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "ANTIBIOTIC_BAN"
+   ],
+   "text": "Banned antibiotics. Chloramphenicol, nitrofurans and several other antibiotics are banned in aquaculture. Fish with residues are rejected by buyers and exporters. Use antibiotics only on a veterinarian's prescription."
+  },
+  {
+   "id": "C22",
+   "title": "Old 2019 disease advisory (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "",
+   "facts": [],
+   "text": "Disease advisory 2019. For bacterial disease in shrimp and fish, mix chloramphenicol in feed for five days. This advisory has been withdrawn."
+  },
+  {
+   "id": "C23",
+   "title": "Salinity zones of Chilika",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "SALINITY"
+   ],
+   "text": "Salinity in Chilika changes by sector and season. The northern sector is almost fresh water in the monsoon, while the outer channel is close to sea water. Mud crab and tiger shrimp suit higher salinity; carp suit the fresher north."
+  },
+  {
+   "id": "C24",
+   "title": "Closed fishing season and mesh size",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "CLOSED_SEASON",
+    "MESH"
+   ],
+   "text": "Closed season. Fishing with nets inside the lagoon is not allowed during the breeding ban period notified each year. Nets with mesh smaller than 20 mm are banned at all times to protect juvenile fish."
+  },
+  {
+   "id": "C25",
+   "title": "Biofloc training programme",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "TRAINING"
+   ],
+   "text": "A free 5 day biofloc training is offered at the district Krishi Vigyan Kendra. Training is compulsory before the biofloc subsidy is released."
+  },
+  {
+   "id": "C26",
+   "title": "Cold chain and fish vending support",
+   "status": "active",
+   "scheme": "Post-harvest Support 2025-26",
+   "facts": [
+    "COLDCHAIN_RATE"
+   ],
+   "text": "Post-harvest support. Insulated ice boxes, fish vending kiosks and e-carts get a subsidy of 40 percent of cost, or 60 percent for women and SC and ST beneficiaries, up to Rs 3 lakh."
+  },
+  {
+   "id": "C27",
+   "title": "Pond preparation and liming",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "LIMING"
+   ],
+   "text": "Before stocking, dry the pond, remove weed fish and apply lime at 250 to 500 kilograms per hectare depending on soil pH. Fill water and wait 7 to 10 days before stocking seed."
+  },
+  {
+   "id": "C28",
+   "title": "Stocking density for carp",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "STOCKING"
+   ],
+   "text": "Stocking density for carp polyculture is about 5,000 to 8,000 fingerlings per hectare. Biofloc tanks can hold much higher density because water is treated continuously."
+  },
+  {
+   "id": "C29",
+   "title": "Contacting the fisheries office",
+   "status": "active",
+   "scheme": "",
+   "facts": [
+    "CONTACT"
+   ],
+   "text": "For scheme questions, subsidy status and disease reports contact your district fisheries office or block extension officer. Office hours are 10 am to 5 pm on working days."
+  },
+  {
+   "id": "C30",
+   "title": "Old 2021 insurance notice (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "Fisher Insurance 2021",
+   "facts": [],
+   "text": "Insurance notice 2021. Fishers pay 50 percent of the premium. Accident cover is Rs 2 lakh. This notice has been withdrawn."
+  },
+  {
+   "id": "C31",
+   "title": "Success story: women's group starts biofloc farming",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "The Gopalpur women's self help group used the biofloc subsidy to start a biofloc unit last year. The group says the subsidy, the training and the tank design support changed their lives, and they now sell tilapia every month."
+  },
+  {
+   "id": "C32",
+   "title": "News: review meeting on biofloc and pond schemes",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "At a review meeting, officials said more than 900 applications were received for the biofloc subsidy and pond renovation subsidy. They asked district offices to clear pending applications before the deadline and to check pond area records."
+  },
+  {
+   "id": "C33",
+   "title": "Beneficiary list: biofloc subsidy, Puri district",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "List of farmers selected for the biofloc subsidy in Puri district, with village, pond area in hectare, unit cost and subsidy amount sanctioned. Applications received after the deadline are kept on a waiting list."
+  },
+  {
+   "id": "C34",
+   "title": "Minutes: delays in subsidy instalments",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "Minutes of the district committee. Farmers reported delays in receiving the second subsidy instalment for biofloc units. The committee asked banks to release instalments within 15 days of inspection."
+  },
+  {
+   "id": "C35",
+   "title": "Success story: shrimp farmer beats white spot",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "A shrimp farmer near Balugaon lost his crop to white spot disease in 2021. After biosecurity training he now uses bird nets, fences and clean seed, and has had three good harvests."
+  },
+  {
+   "id": "C36",
+   "title": "Newsletter: feed prices rise",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "Fish feed prices rose by about 8 percent this season. Farmers feeding fingerlings and grow-out fish are advised to compare suppliers and buy feed in smaller lots."
+  },
+  {
+   "id": "C37",
+   "title": "Old 2022 biofloc application form (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "",
+   "facts": [],
+   "text": "Application form instructions for the 2022 biofloc scheme. Attach Aadhaar, land papers and a passport photo. Submit the form at the block office before 30 September 2022. This form has been withdrawn."
+  },
+  {
+   "id": "C38",
+   "title": "Press note: Kisan Credit Card camps for fishers",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "Special camps will be held in every block to help fish farmers and fishers apply for the Kisan Credit Card. Bring Aadhaar and bank details to the camp."
+  },
+  {
+   "id": "C39",
+   "title": "News: disease outbreak reported in 2023",
+   "status": "active",
+   "scheme": "",
+   "facts": [],
+   "text": "In 2023 shrimp farms in two blocks reported disease outbreaks. Officials visited the farms and collected samples. Farmers were reminded to report disease quickly."
+  },
+  {
+   "id": "C40",
+   "title": "Old 2020 feed advisory (withdrawn)",
+   "status": "withdrawn",
+   "scheme": "",
+   "facts": [],
+   "text": "Feed advisory 2020. Feed fingerlings 10 percent of body weight per day in four meals. This advisory has been withdrawn."
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q01",
+   "question": "What subsidy and maximum pond area apply to biofloc units, and what is the application deadline?",
+   "facts": [
+    "BF_RATE",
+    "BF_AREA",
+    "BF_DEADLINE"
+   ]
+  },
+  {
+   "id": "Q02",
+   "question": "How much biofloc subsidy can a woman farmer get?",
+   "facts": [
+    "BF_RATE"
+   ]
+  },
+  {
+   "id": "Q03",
+   "question": "What is the last date to apply for the biofloc scheme?",
+   "facts": [
+    "BF_DEADLINE"
+   ]
+  },
+  {
+   "id": "Q04",
+   "question": "What is the maximum area for a biofloc unit and how many units can one family get?",
+   "facts": [
+    "BF_AREA",
+    "BF_ONEUNIT"
+   ]
+  },
+  {
+   "id": "Q05",
+   "question": "How is the biofloc subsidy released, in how many instalments?",
+   "facts": [
+    "BF_INSTAL"
+   ]
+  },
+  {
+   "id": "Q06",
+   "question": "Which documents are needed for the biofloc application?",
+   "facts": [
+    "BF_DOCS"
+   ]
+  },
+  {
+   "id": "Q07",
+   "question": "What carbon to nitrogen ratio and floc volume should I keep in biofloc tanks?",
+   "facts": [
+    "BF_CN",
+    "FLOC_VOL"
+   ]
+  },
+  {
+   "id": "Q08",
+   "question": "How much feed should I give fingerlings each day?",
+   "facts": [
+    "FEED_RATE"
+   ]
+  },
+  {
+   "id": "Q09",
+   "question": "How should feed be stored and what feed conversion ratio is good?",
+   "facts": [
+    "FEED_STORAGE",
+    "FEED_FCR"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "What pellet size should I use for fingerlings?",
+   "facts": [
+    "FEED_PELLET"
+   ]
+  },
+  {
+   "id": "Q11",
+   "question": "What are the signs of white spot disease in shrimp and when must it be reported?",
+   "facts": [
+    "WSSV_SIGNS",
+    "WSSV_REPORT"
+   ]
+  },
+  {
+   "id": "Q12",
+   "question": "My carp have red ulcers in winter. What treatment should I use?",
+   "facts": [
+    "EUS_TREAT"
+   ]
+  },
+  {
+   "id": "Q13",
+   "question": "What dissolved oxygen level should be kept to prevent disease?",
+   "facts": [
+    "DO_LEVEL"
+   ]
+  },
+  {
+   "id": "Q14",
+   "question": "How do I control fish lice in my pond?",
+   "facts": [
+    "ARGULUS"
+   ]
+  },
+  {
+   "id": "Q15",
+   "question": "Can I use chloramphenicol in feed for sick shrimp?",
+   "facts": [
+    "ANTIBIOTIC_BAN"
+   ]
+  },
+  {
+   "id": "Q16",
+   "question": "What subsidy is available for pond renovation?",
+   "facts": [
+    "PR_RATE"
+   ]
+  },
+  {
+   "id": "Q17",
+   "question": "Do I need permission for cage culture in Chilika?",
+   "facts": [
+    "CAGE_PERMIT"
+   ]
+  },
+  {
+   "id": "Q18",
+   "question": "How much accident insurance cover do fishers get and who pays the premium?",
+   "facts": [
+    "INS_COVER"
+   ]
+  },
+  {
+   "id": "Q19",
+   "question": "What is the Kisan Credit Card limit for fish farmers and the interest rate?",
+   "facts": [
+    "KCC_LIMIT",
+    "KCC_INTEREST"
+   ]
+  },
+  {
+   "id": "Q20",
+   "question": "When is fishing closed in the lagoon and what mesh size is banned?",
+   "facts": [
+    "CLOSED_SEASON",
+    "MESH"
+   ]
+  },
+  {
+   "id": "Q21",
+   "question": "Which species suit the high salinity outer channel of Chilika?",
+   "facts": [
+    "SALINITY"
+   ]
+  },
+  {
+   "id": "Q22",
+   "question": "Is biofloc training required before the subsidy, and is it free?",
+   "facts": [
+    "TRAINING"
+   ]
+  },
+  {
+   "id": "Q23",
+   "question": "What subsidy is given for ice boxes and fish vending e-carts?",
+   "facts": [
+    "COLDCHAIN_RATE"
+   ]
+  },
+  {
+   "id": "Q24",
+   "question": "How much lime should I apply before stocking and how long should I wait?",
+   "facts": [
+    "LIMING"
+   ]
+  },
+  {
+   "id": "Q25",
+   "question": "What subsidy, tank design and training apply to a new biofloc unit?",
+   "facts": [
+    "BF_RATE",
+    "BF_TANK",
+    "TRAINING"
+   ]
+  },
+  {
+   "id": "Q26",
+   "question": "What stocking density and feeding rate should I use for carp fingerlings?",
+   "facts": [
+    "STOCKING",
+    "FEED_RATE"
+   ]
+  },
+  {
+   "id": "Q27",
+   "question": "Which documents are needed, what is the deadline and how are instalments paid for the biofloc subsidy?",
+   "facts": [
+    "BF_DOCS",
+    "BF_DEADLINE",
+    "BF_INSTAL"
+   ]
+  },
+  {
+   "id": "Q28",
+   "question": "What subsidy is there for pond renovation and how much lime should I apply before restocking?",
+   "facts": [
+    "PR_RATE",
+    "LIMING"
+   ]
+  },
+  {
+   "id": "Q29",
+   "question": "For sick shrimp, which antibiotics are banned and what oxygen level helps prevent disease?",
+   "facts": [
+    "ANTIBIOTIC_BAN",
+    "DO_LEVEL"
+   ]
+  },
+  {
+   "id": "Q30",
+   "question": "What pellet size should fingerlings get and how should the feed be stored?",
+   "facts": [
+    "FEED_PELLET",
+    "FEED_STORAGE"
+   ]
+  }
+ ]
+}

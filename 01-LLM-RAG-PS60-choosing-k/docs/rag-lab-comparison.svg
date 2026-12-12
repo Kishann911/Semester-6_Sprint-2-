@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="860" height="265" rx="16" fill="#071928"/>
+  <text x="26" y="30" fill="#67e8f9" font-size="14" font-weight="800">Measured Retrieval Lab Evidence (40 Chunks · 7 Withdrawn · 30 Queries)</text>
+  <text x="26" y="47" fill="#94a3b8" font-size="10.5">Comparing naive top-k baselines against Filter + Rerank (12 &#8594; 4) from results/lab_results.json</text>
+
+  <!-- Column headers -->
+  <text x="26" y="75" fill="#cbd5e1" font-size="10" font-weight="700">STRATEGY</text>
+  <text x="315" y="75" fill="#38bdf8" font-size="10" font-weight="700">CONTEXT RECALL (HIGHER = BETTER)</text>
+  <text x="625" y="75" fill="#fb7185" font-size="10" font-weight="700">WITHDRAWN EXPOSURE (0% TARGET)</text>
+
+  <!-- Rows -->
+  <g font-size="11" fill="#e2e8f0" font-weight="600">
+    <text x="26" y="102">top-2 (baseline)</text>
+    <rect x="210" y="90" width="162" height="15" rx="4" fill="#38bdf8"/><text x="380" y="102" font-size="10">0.811</text>
+    <rect x="570" y="90" width="67" height="15" rx="4" fill="#f43f5e"/><text x="645" y="102" font-size="10" fill="#fda4af">33.3%</text>
+
+    <text x="26" y="130">top-4 (baseline)</text>
+    <rect x="210" y="118" width="179" height="15" rx="4" fill="#38bdf8"/><text x="397" y="130" font-size="10">0.894</text>
+    <rect x="570" y="118" width="127" height="15" rx="4" fill="#f43f5e"/><text x="705" y="130" font-size="10" fill="#fda4af">63.3%</text>
+
+    <text x="26" y="158">top-8 (stop-gap)</text>
+    <rect x="210" y="146" width="200" height="15" rx="4" fill="#38bdf8"/><text x="418" y="158" font-size="10">1.000</text>
+    <rect x="570" y="146" width="173" height="15" rx="4" fill="#f43f5e"/><text x="751" y="158" font-size="10" fill="#fda4af">86.7%</text>
+
+    <text x="26" y="186">rerank 12&#8594;4 (no filter)</text>
+    <rect x="210" y="174" width="172" height="15" rx="4" fill="#38bdf8"/><text x="390" y="186" font-size="10">0.861</text>
+    <rect x="570" y="174" width="133" height="15" rx="4" fill="#f43f5e"/><text x="711" y="186" font-size="10" fill="#fda4af">66.7%</text>
+
+    <rect x="18" y="200" width="824" height="30" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
+    <text x="26" y="219" fill="#a7f3d0" font-weight="800">filter + rerank 12&#8594;4</text>
+    <rect x="210" y="207" width="191" height="15" rx="4" fill="#34d399"/><text x="409" y="219" font-size="10.5" fill="#6ee7b7" font-weight="800">0.956 (Rank-W: 0.952!)</text>
+    <rect x="570" y="207" width="5" height="15" rx="2" fill="#34d399"/><text x="583" y="219" font-size="10.5" fill="#6ee7b7" font-weight="800">0.0% (Eliminated)</text>
+  </g>
+  <text x="26" y="250" fill="#94a3b8" font-size="9.5">Takeaway: Reranking alone still leaks 66.7% withdrawn chunks; combining Status Filter + Rerank 12&#8594;4 solves both recall &amp; faithfulness.</text>
+</svg>

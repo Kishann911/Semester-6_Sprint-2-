@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="860" height="250" fill="#FAF7F0" stroke="#111111" stroke-width="4"/>
+  <rect x="0" y="0" width="860" height="38" fill="#111111"/>
+  <text x="20" y="24" fill="#FFE600" font-size="13.5" font-weight="900">BENCHMARK: 300,000-CHAR TEXT SCANNING (10 TO 19,780 PATTERNS)</text>
+
+  <!-- Chart area -->
+  <rect x="65" y="56" width="440" height="150" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <g stroke="#e4e4e7" stroke-width="1" stroke-dasharray="4 3">
+    <line x1="65" y1="93.5" x2="505" y2="93.5"/>
+    <line x1="65" y1="131" x2="505" y2="131"/>
+    <line x1="65" y1="168.5" x2="505" y2="168.5"/>
+  </g>
+  <g font-size="10" font-weight="800" fill="#111" text-anchor="end">
+    <text x="58" y="62">10.5s</text><text x="58" y="97">7.5s</text><text x="58" y="135">5.0s</text><text x="58" y="172">2.5s</text><text x="58" y="208">0s</text>
+  </g>
+  <g font-size="10" font-weight="800" fill="#111" text-anchor="middle">
+    <text x="95" y="224">10</text><text x="188" y="224">100</text><text x="281" y="224">1,000</text><text x="374" y="224">4,992</text><text x="475" y="224">19,780</text>
+  </g>
+
+  <!-- Regex: 0.008, 0.059, 0.594, 2.942, 10.426 -->
+  <polyline fill="none" stroke="#DC2626" stroke-width="3" points="95,205.8 188,205.1 281,197.5 374,163.9 475,57.1"/>
+  <!-- Naive C str.find: 0.002, 0.020, 0.181, 0.904, 3.592 -->
+  <polyline fill="none" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="6 4" points="95,205.9 188,205.7 281,203.4 374,193.0 475,154.6"/>
+  <!-- Aho-Corasick: 0.079, 0.078, 0.090, 0.116, 0.233 -->
+  <polyline fill="none" stroke="#059669" stroke-width="4" points="95,204.8 188,204.8 281,204.7 374,204.3 475,202.6"/>
+
+  <g fill="#DC2626"><circle cx="95" cy="205.8" r="3.5"/><circle cx="188" cy="205.1" r="3.5"/><circle cx="281" cy="197.5" r="3.5"/><circle cx="374" cy="163.9" r="3.5"/><circle cx="475" cy="57.1" r="4.5"/></g>
+  <g fill="#1D4ED8"><circle cx="95" cy="205.9" r="3.5"/><circle cx="188" cy="205.7" r="3.5"/><circle cx="281" cy="203.4" r="3.5"/><circle cx="374" cy="193.0" r="3.5"/><circle cx="475" cy="154.6" r="4.5"/></g>
+  <g fill="#059669"><circle cx="95" cy="204.8" r="3.8"/><circle cx="188" cy="204.8" r="3.8"/><circle cx="281" cy="204.7" r="3.8"/><circle cx="374" cy="204.3" r="3.8"/><circle cx="475" cy="202.6" r="5" stroke="#111" stroke-width="1.5"/></g>
+
+  <!-- Right Insight Panel -->
+  <rect x="528" y="56" width="312" height="54" fill="#FFE4E6" stroke="#111" stroke-width="2.5"/>
+  <text x="542" y="77" fill="#991B1B" font-size="11.5" font-weight="900">REGEX: 10.426 s (+7,298 MISSED!)</text>
+  <text x="542" y="96" fill="#7F1D1D" font-size="10">Non-overlapping finditer drops thousands of matches</text>
+
+  <rect x="528" y="120" width="312" height="44" fill="#DBEAFE" stroke="#111" stroke-width="2.5"/>
+  <text x="542" y="140" fill="#1E3A8A" font-size="11.5" font-weight="900">NAIVE str.find (C): 3.592 s</text>
+  <text x="542" y="155" fill="#1E40AF" font-size="10">Scales linearly with pattern count k</text>
+
+  <rect x="528" y="174" width="312" height="58" fill="#D1FAE5" stroke="#111" stroke-width="2.5"/>
+  <text x="542" y="196" fill="#065F46" font-size="12" font-weight="900">AHO&#8211;CORASICK (PURE PYTHON): 0.233 s</text>
+  <text x="542" y="214" fill="#064E3B" font-size="10.2" font-weight="700">15.4&#215; faster than C str.find · 44.7&#215; faster than Regex!</text>
+</svg>

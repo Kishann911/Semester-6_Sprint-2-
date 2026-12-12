@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- API only (REST Assured) - no browser needed -->
+<suite name="AutomationExercise - API" parallel="methods" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.kishan.automationexercise.listeners.SuiteConfigListener"/>
+        <listener class-name="com.kishan.automationexercise.listeners.RetryTransformer"/>
+        <listener class-name="com.kishan.automationexercise.listeners.TestListener"/>
+    </listeners>
+    <test name="API">
+        <packages>
+            <package name="com.kishan.automationexercise.tests.api"/>
+        </packages>
+    </test>
+</suite>

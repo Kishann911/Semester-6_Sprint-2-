@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke: the critical happy paths (build verification, ~2 minutes) -->
+<suite name="AutomationExercise - Smoke" parallel="methods" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.kishan.automationexercise.listeners.SuiteConfigListener"/>
+        <listener class-name="com.kishan.automationexercise.listeners.RetryTransformer"/>
+        <listener class-name="com.kishan.automationexercise.listeners.TestListener"/>
+    </listeners>
+    <test name="Smoke">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.kishan.automationexercise.tests.api"/>
+            <package name="com.kishan.automationexercise.tests.ui"/>
+        </packages>
+    </test>
+</suite>

@@ -1,0 +1,24 @@
+# Build output, reports, screenshots, downloads
+target/
+cypress/node_modules/
+cypress/cypress/screenshots/
+cypress/cypress/videos/
+jmeter/results/
+jmeter/report-*/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+out/
+bin/
+
+# OS / misc
+.DS_Store
+*.log
+
+# Maven wrapper downloads (the wrapper scripts and properties ARE committed)
+.mvn/wrapper/maven-wrapper.jar

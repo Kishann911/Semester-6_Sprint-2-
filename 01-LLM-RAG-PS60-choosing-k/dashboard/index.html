@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch {}
+</script>
+<title>PS-60 // CHILIKA RAG WORKBENCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   NEO-BRUTALIST TELEMETRY WORKBENCH // CHILIKA FISHERIES RAG (PS-60)
+   Fonts:   Syne (Display) + Space Grotesk (UI/Body) + IBM Plex Mono (Data)
+   Tokens:  Unbleached Paper (#F4F3EE) / Carbon (#0A0A0A) / Signal Orange (#E64600)
+   Rules:   0px corners, 2px/3px solid borders, hard offset shadows, zero blur
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  --bg-l: #f4f3ee;         --bg-d: #0d0d0d;
+  --surf-l: #ffffff;       --surf-d: #161616;
+  --surf2-l: #e5e3db;      --surf2-d: #222220;
+  --ink-l: #0a0a0a;        --ink-d: #f4f3ee;
+  --mute-l: #424240;       --mute-d: #b5b3aa;
+  --border-l: #0a0a0a;     --border-d: #e8e6df;
+  --hero-bg-l: #0a0a0a;    --hero-bg-d: #050505;
+  --hero-ink-l: #f4f3ee;   --hero-ink-d: #f4f3ee;
+  --float-l: #d94100;      --float-d: #ff6324;
+  --c1-l: #00478f;         --c1-d: #62b6ff;
+  --c2-l: #007556;         --c2-d: #3ee0b4;
+  --c3-l: #6422c9;         --c3-d: #b894ff;
+  --c4-l: #bf1935;         --c4-d: #ff6e84;
+  --ok-bg-l: #d8f3ea;      --ok-bg-d: #0d362b;
+  --bad-bg-l: #fde0e5;     --bad-bg-d: #3d121b;
+  --warn-bg-l: #ffe8dc;    --warn-bg-d: #3c1c0d;
+
+  --bg: var(--bg-l);
+  --surf: var(--surf-l);
+  --surf2: var(--surf2-l);
+  --ink: var(--ink-l);
+  --mute: var(--mute-l);
+  --border: var(--border-l);
+  --hero-bg: var(--hero-bg-l);
+  --hero-ink: var(--hero-ink-l);
+  --float: var(--float-l);
+  --c1: var(--c1-l);
+  --c2: var(--c2-l);
+  --c3: var(--c3-l);
+  --c4: var(--c4-l);
+  --ok-bg: var(--ok-bg-l);
+  --bad-bg: var(--bad-bg-l);
+  --warn-bg: var(--warn-bg-l);
+
+  --sh-sm: 3px 3px 0 var(--border);
+  --sh-md: 5px 5px 0 var(--border);
+  --sh-hi: 5px 5px 0 var(--float);
+
+  --f-disp: "Syne", "Space Grotesk", "Arial Black", sans-serif;
+  --f-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-d); --surf: var(--surf-d); --surf2: var(--surf2-d);
+    --ink: var(--ink-d); --mute: var(--mute-d); --border: var(--border-d);
+    --hero-bg: var(--hero-bg-d); --hero-ink: var(--hero-ink-d);
+    --float: var(--float-d);
+    --c1: var(--c1-d); --c2: var(--c2-d); --c3: var(--c3-d); --c4: var(--c4-d);
+    --ok-bg: var(--ok-bg-d); --bad-bg: var(--bad-bg-d); --warn-bg: var(--warn-bg-d);
+    --sh-sm: 3px 3px 0 #000000;
+    --sh-md: 5px 5px 0 #000000;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-l), var(--bg-d));
+    --surf: light-dark(var(--surf-l), var(--surf-d));
+    --surf2: light-dark(var(--surf2-l), var(--surf2-d));
+    --ink: light-dark(var(--ink-l), var(--ink-d));
+    --mute: light-dark(var(--mute-l), var(--mute-d));
+    --border: light-dark(var(--border-l), var(--border-d));
+    --hero-bg: light-dark(var(--hero-bg-l), var(--hero-bg-d));
+    --hero-ink: light-dark(var(--hero-ink-l), var(--hero-ink-d));
+    --float: light-dark(var(--float-l), var(--float-d));
+    --c1: light-dark(var(--c1-l), var(--c1-d));
+    --c2: light-dark(var(--c2-l), var(--c2-d));
+    --c3: light-dark(var(--c3-l), var(--c3-d));
+    --c4: light-dark(var(--c4-l), var(--c4-d));
+    --ok-bg: light-dark(var(--ok-bg-l), var(--ok-bg-d));
+    --bad-bg: light-dark(var(--bad-bg-l), var(--bad-bg-d));
+    --warn-bg: light-dark(var(--warn-bg-l), var(--warn-bg-d));
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --sh-sm: 3px 3px 0 #000000;
+  --sh-md: 5px 5px 0 #000000;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --sh-sm: 3px 3px 0 var(--border);
+  --sh-md: 5px 5px 0 var(--border);
+}
+
+:root {
+  color-scheme: light dark;
+  --target-size: 24px;
+  scrollbar-color: var(--border) var(--surf2);
+}
+@media (pointer: coarse) {
+  :root { --target-size: 44px; }
+}
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-size-adjust: from-font;
+  overflow-wrap: break-word;
+  accent-color: var(--float);
+  text-align: start;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+h1 {
+  font-family: var(--f-disp);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 0.9rem + 2.1vw, 2.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+h2 {
+  font-family: var(--f-disp);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+p {
+  margin: 0 0 0.75rem;
+  max-width: 68ch;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+code {
+  font-family: var(--f-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border);
+  background: var(--surf2);
+  overflow-wrap: anywhere;
+}
+:where(a) { overflow-wrap: anywhere; }
+:where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), [role="button"], label:has(input[type="checkbox"], input[type="radio"])) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+}
+:where([role="button"], label:has(input[type="checkbox"], input[type="radio"])) {
+  display: inline-flex;
+  align-items: center;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--float);
+  outline-offset: 2px;
+}
+
+.inner { max-width: 1300px; margin: 0 auto; padding-inline: clamp(1rem, 3.5vw, 2.5rem); }
+
+/* ---------------- Sticky Brutalist Command Bar ---------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surf);
+  color: var(--ink);
+  border-bottom: 3px solid var(--border);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 3.5rem;
+  padding-block: 0.5rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+.brand-mark {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: var(--float);
+  color: #ffffff;
+  border: 2px solid var(--border);
+  font-weight: 700;
+}
+.brand-sub {
+  font-weight: 500;
+  color: var(--mute);
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.sla-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--border);
+  background: var(--surf2);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.sla-pill.warn {
+  background: var(--warn-bg);
+  border-color: var(--float);
+  color: var(--float);
+}
+.btn-brutal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  min-block-size: 2.35rem;
+  border: 2px solid var(--border);
+  background: var(--surf);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--sh-sm);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-brutal:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--sh-md);
+}
+.btn-brutal:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Native Popover Settings Panel */
+[popover] {
+  margin: 0;
+  inset: unset;
+  top: 4rem;
+  right: clamp(1rem, 3.5vw, 2.5rem);
+  width: min(21rem, calc(100vw - 1.5rem));
+  background: var(--surf);
+  color: var(--ink);
+  border: 3px solid var(--border);
+  padding: 1rem;
+  box-shadow: var(--sh-md);
+}
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) { display: none; }
+}
+[popover]:is(:popover-open, .\:popover-open) { display: block; }
+.pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border);
+}
+.theme-opts { display: grid; gap: 0.45rem; }
+.theme-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.theme-opt:has(input:checked) {
+  background: var(--warn-bg);
+  border-color: var(--float);
+  box-shadow: var(--sh-sm);
+}
+.theme-opt input { width: 1rem; height: 1rem; margin: 0; }
+.pop-close {
+  border: 2px solid var(--border);
+  background: var(--surf2);
+  padding: 0.25rem 0.65rem;
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------------- Monolithic Brutalist Hero ---------------- */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  padding-block: clamp(1.75rem, 3.5vw, 2.8rem);
+  border-bottom: 4px solid var(--float);
+}
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.eyebrow {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border: 2px solid var(--float);
+  color: var(--float);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.85rem;
+}
+.hero p.lede {
+  margin-top: 0.85rem;
+  color: #dcdad1;
+  font-size: 1rem;
+  max-width: 62ch;
+}
+.hero-roadmap {
+  border: 2px solid #f4f3ee;
+  background: #141414;
+  padding: 1rem;
+  display: grid;
+  gap: 0.6rem;
+  align-content: center;
+  box-shadow: 5px 5px 0 var(--float);
+}
+.roadmap-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #3a3a37;
+  font-size: 0.85rem;
+}
+.roadmap-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.roadmap-row b { font-family: var(--f-mono); font-size: 0.84rem; color: #ffffff; overflow-wrap: break-word; }
+.tag-mini {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--float);
+  color: var(--float);
+  margin-right: 0.35rem;
+}
+.tag-mini.next {
+  border-color: #3ee0b4;
+  color: #3ee0b4;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+.kpi {
+  background: #141414;
+  border: 2px solid #f4f3ee;
+  padding: 0.85rem 0.95rem;
+}
+.kpi.hit {
+  background: var(--float);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0 #ffffff;
+}
+.kpi-label {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.88;
+}
+.kpi-val {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.05rem + 0.85vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.kpi-sub {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  opacity: 0.86;
+}
+
+/* ---------------- Main Workbench + Brutalist Tabs ---------------- */
+.workbench { padding-block: 1.5rem 2.75rem; }
+
+.tab-bar-wrap { margin-bottom: 1.25rem; }
+.tablist {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  padding-bottom: 0.35rem;
+}
+.tablist::-webkit-scrollbar { display: none; }
+.tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.95rem;
+  min-block-size: 2.75rem;
+  background: var(--surf);
+  border: 2px solid var(--border);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--sh-sm);
+}
+.tab-btn:hover { background: var(--surf2); }
+.tab-btn[aria-selected="true"] {
+  background: var(--border);
+  color: var(--bg);
+  box-shadow: var(--sh-hi);
+}
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 4px solid var(--float);
+}
+.tab-badge {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid currentColor;
+}
+
+.panels-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.panels-stack > [role="tabpanel"] { grid-area: 1 / 1; min-inline-size: 0; }
+/* Keep padding/borders/bg off [role="tabpanel"] itself for hidden="until-found" */
+.panel-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+
+/* Brutalist Cards */
+.card {
+  background: var(--surf);
+  border: 2px solid var(--border);
+  padding: 1.25rem;
+  box-shadow: var(--sh-md);
+}
+.card-soft {
+  background: var(--surf2);
+  border: 2px solid var(--border);
+  padding: 1.15rem;
+  box-shadow: var(--sh-md);
+}
+.section-tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  background: var(--border);
+  color: var(--bg);
+  margin-bottom: 0.55rem;
+}
+.grid-sim {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(min(18.5rem, 100%), 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Chart */
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.k-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.k-pill {
+  padding: 0.35rem 0.7rem;
+  min-block-size: 2.1rem;
+  border: 2px solid var(--border);
+  background: var(--surf);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.k-pill[aria-pressed="true"] {
+  background: var(--float);
+  color: #ffffff;
+  box-shadow: var(--sh-sm);
+}
+.fig {
+  position: relative;
+  height: 25.5rem;
+  min-height: 21rem;
+  border: 2px solid var(--border);
+  background: var(--bg);
+}
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg text {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-family: var(--f-mono);
+}
+.inspector-strip {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid var(--border);
+  background: var(--surf2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.inspector-strip b { font-family: var(--f-mono); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--mute);
+  margin-top: 0.7rem;
+}
+.legend i {
+  display: inline-block;
+  width: 1rem;
+  height: 0.25rem;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+/* Form Controls */
+.ctl-group { margin-top: 0.9rem; }
+.ctl-group:first-child { margin-top: 0; }
+.ctl-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+.ctl-row { display: flex; align-items: center; gap: 0.75rem; }
+input[type="range"] { flex: 1; height: 2.25rem; accent-color: var(--float); cursor: pointer; }
+input[type="number"], input[type="search"], select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid var(--border);
+  background: var(--surf);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.9rem;
+}
+output {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  min-width: 4.5em;
+  text-align: right;
+}
+.presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+.chip-btn {
+  padding: 0.35rem 0.65rem;
+  border: 2px solid var(--border);
+  background: var(--surf);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip-btn:hover { background: var(--surf2); }
+.chip-btn[aria-pressed="true"] {
+  background: var(--border);
+  color: var(--bg);
+}
+
+.check-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--border);
+  background: var(--surf);
+  cursor: pointer;
+}
+.check-row input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  flex: none;
+}
+@supports not (accent-color: auto) {
+  .check-row input[type="checkbox"] { outline: 2px solid var(--float); }
+}
+
+.verdict-box {
+  margin-top: 0.95rem;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--float);
+  background: var(--surf);
+  font-size: 0.9rem;
+}
+.verdict-box b { color: var(--float); font-family: var(--f-mono); }
+
+/* ---------------- Responsive Brutalist Tables ---------------- */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(34rem, 74dvh);
+  container-type: inline-size;
+  border: 2px solid var(--border);
+  background: var(--surf);
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.88rem;
+}
+caption.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--border);
+  color: var(--bg);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 2px solid var(--border);
+  border-right: 1px solid color-mix(in oklab, var(--bg) 25%, transparent);
+  text-align: left;
+  white-space: nowrap;
+  text-wrap: balance;
+}
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surf);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid color-mix(in oklab, var(--border) 25%, transparent);
+  vertical-align: middle;
+}
+th.n, td.n {
+  text-align: right;
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+tr.pick td, tr.pick th {
+  background: var(--warn-bg);
+}
+tr.pick th { border-left: 5px solid var(--float); }
+tr.out td, tr.out th {
+  color: var(--mute);
+  background: var(--bad-bg);
+}
+tr.out td .strike { text-decoration: line-through; }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border: 1.5px solid currentColor;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-pill.ok { background: var(--ok-bg); color: var(--c2); }
+.status-pill.bad { background: var(--bad-bg); color: var(--c4); }
+.status-pill.warn { background: var(--warn-bg); color: var(--float); }
+.status-pill.mute { background: var(--surf2); color: var(--mute); }
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.sort-btn[aria-sort="ascending"]::after { content: " ↑"; color: var(--float); }
+.sort-btn[aria-sort="descending"]::after { content: " ↓"; color: var(--float); }
+
+@container (width < 580px) {
+  .responsive-cards table,
+  .responsive-cards thead,
+  .responsive-cards tbody,
+  .responsive-cards tr,
+  .responsive-cards th,
+  .responsive-cards td { display: block; }
+  .responsive-cards thead { display: none; }
+  .responsive-cards tr {
+    margin: 0.65rem;
+    border: 2px solid var(--border);
+  }
+  .responsive-cards tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surf2);
+    border-right: 0;
+  }
+  .responsive-cards td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: right;
+    border-right: 0;
+  }
+  .responsive-cards td::before {
+    content: attr(data-label);
+    font-family: var(--f-mono);
+    font-weight: 700;
+    color: var(--mute);
+    text-align: left;
+  }
+}
+
+/* Marginal Cost Bars */
+.marg-wrap { container-type: inline-size; }
+.marg { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+.mrow {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: 0.86rem;
+}
+.mbar-track {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  height: 1.5rem;
+}
+.mbar { height: 100%; background: var(--c1); }
+.mbar.bad { background: var(--c4); }
+.mrow b { text-align: right; white-space: nowrap; }
+@container (width < 340px) {
+  .mrow { grid-template-columns: 1fr auto; }
+  .mrow .mbar-track { grid-column: 1 / -1; order: 3; }
+}
+
+/* Task 80.1 Inspector */
+.fact-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.fact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--mute);
+}
+.fact-pill.got {
+  background: var(--ok-bg);
+  color: var(--c2);
+  border-color: var(--c2);
+}
+.chunks { list-style: none; margin: 0; padding: 0; border: 2px solid var(--border); container-type: inline-size; }
+.chunks li {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr) auto;
+  gap: 0.45rem 0.65rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surf);
+}
+@container (width < 400px) {
+  .chunks li { grid-template-columns: 2.1em minmax(0, 1fr); }
+  .chunks li .status-pill { grid-column: 2; justify-self: start; }
+}
+.chunks li:last-child { border-bottom: 0; }
+.chunks li.off { opacity: 0.38; background: var(--bg); }
+.rank { font-family: var(--f-mono); font-weight: 700; font-size: 1rem; color: var(--mute); }
+.chunks li:not(.off) .rank { color: var(--ink); }
+.working { font-size: 0.88rem; }
+.working div {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.working b { font-family: var(--f-mono); font-size: 0.95rem; }
+
+/* Lab bars & audit trigger */
+.lab-bars { display: grid; gap: 0.25rem; min-width: 7.5rem; }
+.lab-bar { height: 0.45rem; border: 1px solid var(--border); }
+.inspect-btn {
+  padding: 0.3rem 0.6rem;
+  border: 2px solid var(--border);
+  background: var(--surf2);
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--border);
+}
+.inspect-btn:hover { background: var(--float); color: #ffffff; }
+
+/* Deep-Dive Section */
+.deep-dive {
+  padding-block: 2rem 3.25rem;
+  border-top: 3px solid var(--border);
+  background: var(--surf2);
+}
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-top: 1rem;
+}
+.st {
+  flex: 1 1 10rem;
+  background: var(--surf);
+  border: 2px solid var(--border);
+  padding: 0.75rem 0.85rem;
+  font-size: 0.85rem;
+  box-shadow: var(--sh-sm);
+}
+.st b { display: block; font-family: var(--f-mono); font-size: 0.86rem; margin-bottom: 0.25rem; }
+.st.key { border-color: var(--float); box-shadow: 3px 3px 0 var(--float); }
+.arrow { align-self: center; font-family: var(--f-mono); font-weight: 700; font-size: 1.1rem; }
+
+/* Native Modal Dialog */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  width: min(58rem, calc(100vw - 1.5rem));
+  max-height: min(86vh, 52rem);
+  border: 3px solid var(--border);
+  background: var(--surf);
+  color: var(--ink);
+  padding: 0;
+  box-shadow: 8px 8px 0 var(--border);
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 0 0 / 0.72);
+}
+dialog[open] { display: flex; flex-direction: column; }
+.dlg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--border);
+  background: var(--surf2);
+}
+.dlg-head h1 { font-size: 1.25rem; }
+.dlg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 2px solid var(--border);
+}
+.dlg-body {
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  display: grid;
+  gap: 0.65rem;
+}
+.q-card {
+  border: 2px solid var(--border);
+  padding: 0.75rem 0.9rem;
+  background: var(--bg);
+}
+.q-card.exposed { border-left: 6px solid var(--c4); }
+.q-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+}
+.chunk-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chunk-chip {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  padding: 0.2rem 0.5rem;
+  border: 1.5px solid var(--border);
+  background: var(--surf);
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+}
+.chunk-chip.old {
+  background: var(--bad-bg);
+  color: var(--c4);
+  border-color: var(--c4);
+  font-weight: 700;
+}
+.note { font-size: 0.85rem; color: var(--mute); }
+
+@media (max-width: 920px) {
+  .hero-top, .grid-sim, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  :root { --sh-md: 3px 3px 0 var(--border); --sh-hi: 3px 3px 0 var(--float); }
+  .card, .card-soft { padding: 0.95rem; }
+  .fig { height: 22rem; }
+  .arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-brutal { transition: none; }
+}
+@media (forced-colors: active) {
+  .tab-btn[aria-selected="true"]::after { border-block-end-color: Highlight; }
+  .card, .card-soft, .kpi, .st.key, .status-pill { border-color: CanvasText; }
+  .mbar { border: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner topbar-in">
+    <div class="brand">
+      <span class="brand-mark">PS-60</span>
+      <span>CHILIKA RAG WORKBENCH <span class="brand-sub">// CO5 DECISION ENGINE</span></span>
+    </div>
+    <div class="top-actions">
+      <span class="sla-pill" id="topSlaPill">k = 8 // 3.4s / 3.5s</span>
+      <button type="button" class="btn-brutal" popovertarget="displayMenu" aria-haspopup="dialog">
+        <span aria-hidden="true">◐</span> THEME
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="displayMenu" popover aria-labelledby="displayMenuTitle">
+  <div class="pop-head">
+    <h3 id="displayMenuTitle">DISPLAY THEME</h3>
+    <button type="button" class="pop-close" popovertarget="displayMenu" popovertargetaction="hide">CLOSE [ESC]</button>
+  </div>
+  <div class="theme-opts" role="radiogroup" aria-labelledby="displayMenuTitle">
+    <label class="theme-opt">
+      <input type="radio" name="theme" value="system" checked>
+      <span id="sysThemeLabel">System</span>
+    </label>
+    <label class="theme-opt">
+      <input type="radio" name="theme" value="light">
+      <span>Light (Paper)</span>
+    </label>
+    <label class="theme-opt">
+      <input type="radio" name="theme" value="dark">
+      <span>Dark (Carbon)</span>
+    </label>
+  </div>
+  <p class="note" style="margin-top:0.65rem;margin-bottom:0">Saved per browser. System follows OS preference automatically.</p>
+</div>
+
+<section class="hero">
+  <div class="inner">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">CHILIKA FISHERIES DEVELOPMENT BOARD // 120-QUESTION RAGAS BENCHMARK</div>
+        <h1 id="headline">USE k = 8 NOW. FILTER + RERANK 12 → 4 NEXT.</h1>
+        <p class="lede" id="lede">Under the 3.5 s p95 latency ceiling, k = 8 maximizes farmer answer correctness (0.80), fixing incomplete answers — but admits withdrawn 2022 scheme chunks. The structural fix is metadata pre-filtering plus 12 → 4 reranking.</p>
+      </div>
+      <div class="hero-roadmap" aria-label="Deployment comparison">
+        <div class="roadmap-row">
+          <span><span class="tag-mini">TODAY</span> Stop-gap</span>
+          <b>k = 8 · 0.80 acc · Rs. 4,200/mo</b>
+        </div>
+        <div class="roadmap-row">
+          <span><span class="tag-mini">GUARDRAIL</span> Faithfulness ≥ 0.90</span>
+          <b>k = 4 · 0.76 acc · Rs. 2,280/mo</b>
+        </div>
+        <div class="roadmap-row">
+          <span><span class="tag-mini next">TARGET</span> Filter + Rerank 12→4</span>
+          <b>0.956 recall · 0% withdrawn · ~Rs. 2,280</b>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-grid" id="figs"></div>
+  </div>
+</section>
+
+<main class="workbench">
+  <div class="inner">
+    <div class="tab-bar-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Dashboard sections">
+        <button type="button" role="tab" class="tab-btn" id="tab-sim" aria-selected="true" focusgroupstart>
+          <span>01 // Trade-off &amp; SLA</span>
+          <span class="tab-badge">80.2 / 80.4</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-cost" aria-selected="false">
+          <span>02 // Cost &amp; Marginal ROI</span>
+          <span class="tab-badge">80.3</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-t801" aria-selected="false">
+          <span>03 // Task 80.1 Inspector</span>
+          <span class="tab-badge">80.1</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-lab" aria-selected="false">
+          <span>04 // Retrieval Lab (30Q)</span>
+          <span class="tab-badge" id="labBadge">10 runs</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panels-stack">
+      <!-- TAB 1 -->
+      <div role="tabpanel" id="panel-sim" aria-labelledby="tab-sim" tabindex="0">
+        <div class="panel-body">
+          <div class="grid-sim">
+            <div class="card">
+              <div class="chart-head">
+                <div>
+                  <span class="section-tag">TABLE 80.2 // METRIC TRAJECTORY</span>
+                  <h2>Recall climbs, correctness peaks at k = 8</h2>
+                  <p class="note" style="margin:0.2rem 0 0">Hover chart columns or click a k pill to inspect exact metrics.</p>
+                </div>
+                <div class="k-pills" role="group" aria-label="Inspect k value">
+                  <button type="button" class="k-pill" data-k="2" aria-pressed="false">k=2</button>
+                  <button type="button" class="k-pill" data-k="4" aria-pressed="false">k=4</button>
+                  <button type="button" class="k-pill" data-k="8" aria-pressed="true">k=8</button>
+                  <button type="button" class="k-pill" data-k="12" aria-pressed="false">k=12</button>
+                </div>
+              </div>
+              <div class="fig" id="trendFig"><svg id="trend" role="img" aria-label="Quality metrics and p95 latency across k = 2, 4, 8, 12"></svg></div>
+              <div class="inspector-strip" id="chartInspector" aria-live="polite"></div>
+              <div class="legend" id="trendLegend"></div>
+            </div>
+
+            <div class="card-soft">
+              <span class="section-tag">CONTROLS // SLA &amp; POLICY</span>
+              <h3>Decision Simulator</h3>
+              <div class="presets" role="group" aria-label="Quick scenarios">
+                <button type="button" class="chip-btn" id="presetBase" aria-pressed="true">Board SLA (3.5s)</button>
+                <button type="button" class="chip-btn" id="presetPeak" aria-pressed="false">Peak Load (2.8s)</button>
+                <button type="button" class="chip-btn" id="presetFaith" aria-pressed="false">Strict Faithfulness (≥0.90)</button>
+              </div>
+
+              <div class="ctl-group">
+                <div class="ctl-label"><label for="lim">p95 latency limit</label><output id="limOut"></output></div>
+                <div class="ctl-row"><input type="range" id="lim" min="2" max="5" step="0.1" value="3.5"></div>
+              </div>
+
+              <div class="ctl-group">
+                <div class="ctl-label"><label for="faithMin">Faithfulness floor</label><output id="faithOut"></output></div>
+                <div class="ctl-row"><input type="range" id="faithMin" min="0.75" max="0.95" step="0.01" value="0.75"></div>
+              </div>
+
+              <div class="ctl-group">
+                <div class="ctl-label"><label for="vol">Questions per month</label></div>
+                <input type="number" id="vol" value="40000" min="1000" step="1000">
+                <div class="presets">
+                  <button type="button" class="chip-btn vol-preset" data-vol="10000">10k</button>
+                  <button type="button" class="chip-btn vol-preset" data-vol="40000">40k</button>
+                  <button type="button" class="chip-btn vol-preset" data-vol="100000">100k</button>
+                </div>
+              </div>
+
+              <div class="ctl-group">
+                <div class="ctl-label"><label for="price">Rs. per million input tokens</label></div>
+                <input type="number" id="price" value="30" min="1" step="1">
+              </div>
+
+              <div class="verdict-box" id="verdict" aria-live="polite"></div>
+              <p class="note" style="margin-top:0.65rem;margin-bottom:0">Rule: filter by p95 ≤ limit and faithfulness ≥ floor, maximize correctness, break ties on lowest prompt tokens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div role="tabpanel" id="panel-cost" aria-labelledby="tab-cost" hidden="until-found">
+        <div class="panel-body">
+          <div class="grid-2">
+            <div class="card">
+              <span class="section-tag">TASK 80.3(A) // MONTHLY BILLING</span>
+              <h2 id="costCaption">Monthly Input Cost &amp; Yield</h2>
+              <p class="note">Prompt tokens grow linearly (+400 tokens/chunk over ~300 base tokens).</p>
+              <div tabindex="0" role="region" aria-labelledby="costCaption" class="table-wrapper responsive-cards">
+                <table id="costTable"></table>
+              </div>
+            </div>
+            <div class="card">
+              <span class="section-tag">TASK 80.3(B) // UNIT ECONOMICS</span>
+              <h2>Marginal Cost per Extra Correct Answer</h2>
+              <p class="note">Extra monthly cost ÷ extra correct answers. k = 8 → 12 is strictly Pareto-dominated.</p>
+              <div class="marg-wrap"><div class="marg" id="marg"></div></div>
+              <div class="card-soft" style="margin-top:1rem" id="costInsight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div role="tabpanel" id="panel-t801" aria-labelledby="tab-t801" hidden="until-found">
+        <div class="panel-body">
+          <div class="card">
+            <span class="section-tag">TASK 80.1 // SINGLE-QUERY RANK AUDIT</span>
+            <h2>Why Simple Precision Stays Flat at 0.50</h2>
+            <p class="note">Query: “What subsidy and maximum pond area apply to biofloc units, and what is the application deadline?” (F1 = subsidy rate, F2 = max area, F3 = deadline).</p>
+            <div class="fact-pills" id="factPills"></div>
+            <div class="grid-2">
+              <div>
+                <ul class="chunks" id="chunks"></ul>
+                <div style="display:grid;gap:0.55rem;margin-top:0.75rem">
+                  <label class="check-row" for="filt">
+                    <input type="checkbox" id="filt">
+                    <span><b>Apply status filter</b> — drop withdrawn 2022 scheme before ranking</span>
+                  </label>
+                  <label class="check-row" for="rerankSim">
+                    <input type="checkbox" id="rerankSim">
+                    <span><b>Simulate 12 → 4 diversity reranker</b> — surface F1, F2, F3 first &amp; push redundant FAQ down</span>
+                  </label>
+                </div>
+              </div>
+              <div class="card-soft">
+                <div class="ctl-label"><label for="kq">Chunks passed to LLM (k)</label><output id="kqOut"></output></div>
+                <div class="ctl-row"><input type="range" id="kq" min="1" max="8" step="1" value="8"></div>
+                <div class="working" id="working" style="margin-top:0.5rem"></div>
+                <h3 style="margin:1rem 0 0.5rem">Baseline Table 80.1 Reference</h3>
+                <div tabindex="0" role="region" aria-label="Baseline Table 80.1 metrics" class="table-wrapper">
+                  <table id="t801"></table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4 -->
+      <div role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" hidden="until-found">
+        <div class="panel-body">
+          <div class="card">
+            <div class="chart-head">
+              <div>
+                <span class="section-tag">EMPIRICAL LAB // 40 CHUNKS · 30 QUESTIONS</span>
+                <h2 id="labCaption">Synthetic Retrieval Lab Benchmark</h2>
+                <p class="note" id="labNote" style="margin:0.2rem 0 0">Click column headers to sort, or click <b>Inspect 30Q</b> to audit retrieved chunks per question.</p>
+              </div>
+              <div style="width:min(17rem,100%)">
+                <input type="search" id="labFilter" placeholder="Filter strategies (e.g. rerank)..." aria-label="Filter retrieval strategies">
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="labCaption" class="table-wrapper responsive-cards">
+              <table id="lab"></table>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--c2)"></i>Recall</span>
+              <span><i style="background:var(--c1)"></i>Precision</span>
+              <span><i style="background:var(--c4)"></i>Withdrawn scheme exposure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="deep-dive">
+  <div class="inner">
+    <span class="section-tag">TASKS 80.2 &amp; 80.4(B) // FAILURE MECHANISM &amp; TARGET PIPELINE</span>
+    <h2>Why More Chunks Can Hurt Faithfulness — And the Permanent Fix</h2>
+    <div class="insights-grid">
+      <div class="card">
+        <h3>1. Precision Drops (0.71 → 0.36)</h3>
+        <p class="note" style="color:var(--ink);margin-top:0.4rem">Retrievers rank by decreasing similarity. Only 2–4 chunks per query are relevant; deeper slots pull tank design, feed, and disease noise.</p>
+      </div>
+      <div class="card">
+        <h3>2. Recall Stalls (+0.21 → +0.03)</h3>
+        <p class="note" style="color:var(--ink);margin-top:0.4rem">Recall is cumulative: F3 enters at rank 6 (k=8 hits 0.91). Jumping k=8 → 12 adds only +0.03 recall at +Rs. 1,920/mo.</p>
+      </div>
+      <div class="card">
+        <h3>3. k = 12 Hurts Faithfulness (0.80)</h3>
+        <p class="note" style="color:var(--ink);margin-top:0.4rem">The withdrawn 2022 scheme mirrors every query keyword. Side-by-side with active rules, the LLM blends outdated limits and drops faithfulness.</p>
+      </div>
+    </div>
+    <div class="flow" aria-label="Proposed 5-stage retrieval pipeline">
+      <div class="st"><b>01. Query Router</b>Split multi-part queries; keep single-fact queries at low k</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="st"><b>02. Search Top 12</b>Capture recall ≈ 0.94 candidate pool</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="st key"><b>03. Status Pre-Filter</b><code>status = active AND valid_to ≥ today</code></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="st key"><b>04. Rerank 12 → 4</b>Cross-encoder picks 4 diverse evidence chunks</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="st"><b>05. Guardrailed LLM</b>~1,900 tokens · cite IDs · latest date wins</div>
+    </div>
+  </div>
+</section>
+
+<!-- Native Modal Dialog for Per-Question Lab Audit -->
+<dialog id="labInspector" closedby="any" aria-labelledby="inspectorTitle">
+  <div class="dlg-head">
+    <div>
+      <h1 id="inspectorTitle">Strategy Audit</h1>
+      <p class="note" id="inspectorMeta" style="margin:0.25rem 0 0"></p>
+    </div>
+    <form method="dialog">
+      <button type="submit" value="close" class="pop-close" autofocus>CLOSE [ESC]</button>
+    </form>
+  </div>
+  <div class="dlg-tools">
+    <div class="presets" style="margin:0" role="group" aria-label="Filter questions">
+      <button type="button" class="chip-btn q-filter" data-qf="all" aria-pressed="true">All (30)</button>
+      <button type="button" class="chip-btn q-filter" data-qf="withdrawn" aria-pressed="false">Withdrawn Exposed</button>
+      <button type="button" class="chip-btn q-filter" data-qf="missed" aria-pressed="false">Recall &lt; 1.0</button>
+    </div>
+  </div>
+  <div class="dlg-body" id="inspectorBody"></div>
+</dialog>
+
+<script src="lab_data.js"></script>
+<script>
+(() => {
+  const K = [
+    { k: 2,  cp: 0.71, cr: 0.58, f: 0.93, ac: 0.61, tok: 1100, p95: 2.1 },
+    { k: 4,  cp: 0.62, cr: 0.79, f: 0.91, ac: 0.76, tok: 1900, p95: 2.6 },
+    { k: 8,  cp: 0.47, cr: 0.91, f: 0.86, ac: 0.80, tok: 3500, p95: 3.4 },
+    { k: 12, cp: 0.36, cr: 0.94, f: 0.80, ac: 0.77, tok: 5100, p95: 4.3 }
+  ];
+  const CH = [
+    { r: 1, t: "Scheme overview",             rel: true,  f: ["F1"] },
+    { r: 2, t: "Biofloc tank design",         rel: false, f: [] },
+    { r: 3, t: "Eligibility and limits",      rel: true,  f: ["F2"] },
+    { r: 4, t: "Feed management",             rel: false, f: [] },
+    { r: 5, t: "Old 2022 scheme (withdrawn)", rel: false, f: [], old: true },
+    { r: 6, t: "Application process",         rel: true,  f: ["F3"] },
+    { r: 7, t: "Disease control",             rel: false, f: [] },
+    { r: 8, t: "Subsidy FAQ",                 rel: true,  f: ["F1"] }
+  ];
+  const SERIES = [
+    ["cr", "Context recall",     "--c2"],
+    ["ac", "Answer correctness", "--c1"],
+    ["f",  "Faithfulness",       "--c3"],
+    ["cp", "Context precision",  "--c4"]
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const rs = x => "Rs.\u00a0" + Math.round(x).toLocaleString("en-IN");
+  const rs2 = x => "Rs.\u00a0" + x.toFixed(2);
+
+  let inspectedK = 8;
+  let labSort = { key: null, dir: 1 };
+  let activeLabStrategy = null;
+  let activeQFilter = "all";
+
+  // ---------------- Theme Management ----------------
+  const metaTheme = document.querySelector('meta[name="color-scheme"]');
+  const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeRadios = [...document.querySelectorAll('input[name="theme"]')];
+
+  function updateSystemThemeLabel() {
+    $("sysThemeLabel").textContent = `System (Currently ${darkMql.matches ? "dark" : "light"})`;
+  }
+  function syncThemeUI() {
+    let saved = null;
+    try { saved = localStorage.getItem("color-scheme"); } catch {}
+    const mode = (saved === "light" || saved === "dark") ? saved : "system";
+    metaTheme.content = mode === "system" ? "light dark" : mode;
+    themeRadios.forEach(r => { r.checked = r.value === mode; });
+    updateSystemThemeLabel();
+  }
+  themeRadios.forEach(r => r.addEventListener("change", () => {
+    try {
+      if (r.value === "system") localStorage.removeItem("color-scheme");
+      else localStorage.setItem("color-scheme", r.value);
+    } catch {}
+    syncThemeUI();
+  }));
+  window.addEventListener("storage", e => { if (e.key === "color-scheme") syncThemeUI(); });
+  darkMql.addEventListener("change", updateSystemThemeLabel);
+  syncThemeUI();
+
+  // ---------------- Tabs ----------------
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(t => $(`panel-${t.id.slice(4)}`));
+
+  function selectTab(tab, focus = false) {
+    tabs.forEach((t, i) => {
+      const active = t === tab;
+      t.setAttribute("aria-selected", String(active));
+      t.toggleAttribute("focusgroupstart", active);
+      t.tabIndex = active ? 0 : -1;
+      const p = panels[i];
+      if (active) {
+        p.removeAttribute("hidden");
+        p.tabIndex = 0;
+      } else {
+        p.setAttribute("hidden", "until-found");
+        p.removeAttribute("tabindex");
+      }
+    });
+    if (focus) tab.focus();
+    if (tab.id === "tab-sim") drawTrend();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.tabIndex = idx === 0 ? 0 : -1;
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", e => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        selectTab(next, true);
+      }
+    });
+  });
+  panels.forEach((p, i) => {
+    p.addEventListener("beforematch", () => selectTab(tabs[i]));
+  });
+
+  // ---------------- Decision Engine ----------------
+  function inputs() {
+    return {
+      lim: +$("lim").value,
+      faithMin: +$("faithMin").value,
+      vol: Math.max(1, +$("vol").value || 40000),
+      price: Math.max(0.01, +$("price").value || 30)
+    };
+  }
+  const cost = (s, v) => s.tok * v.vol / 1e6 * v.price;
+
+  function choose(v) {
+    const ok = K.filter(s => s.p95 <= v.lim && s.f >= v.faithMin);
+    if (!ok.length) return null;
+    return ok.reduce((a, b) => (b.ac > a.ac || (b.ac === a.ac && b.tok < a.tok)) ? b : a);
+  }
+
+  function renderInspector(kVal) {
+    const s = K.find(x => x.k === kVal) || K[2];
+    const v = inputs();
+    const okLat = s.p95 <= v.lim;
+    const okFaith = s.f >= v.faithMin;
+    const status = (okLat && okFaith)
+      ? `<span class="status-pill ok">[OK] FEASIBLE</span>`
+      : `<span class="status-pill bad">[X] ${!okLat ? "LATENCY > " + v.lim.toFixed(1) + "s" : "FAITHFULNESS < " + v.faithMin.toFixed(2)}</span>`;
+
+    $("chartInspector").innerHTML =
+      `<span><b>k=${s.k}</b></span>` +
+      `<span>Recall <b>${s.cr.toFixed(2)}</b></span>` +
+      `<span>Correctness <b>${s.ac.toFixed(2)}</b></span>` +
+      `<span>Faithfulness <b>${s.f.toFixed(2)}</b></span>` +
+      `<span>Precision <b>${s.cp.toFixed(2)}</b></span>` +
+      `<span>p95 <b>${s.p95.toFixed(1)}s</b></span>` +
+      `<span>Cost <b>${rs(cost(s, v))}/mo</b></span>` +
+      status;
+
+    document.querySelectorAll(".k-pill").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(+btn.dataset.k === s.k));
+    });
+  }
+
+  // ---------------- Interactive SVG Chart ----------------
+  function drawTrend() {
+    const s = $("trend");
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W) return;
+    const v = inputs(), pick = choose(v);
+    const narrow = W < 540;
+    const m = { l: narrow ? 38 : 48, r: narrow ? 44 : 204, t: 22, b: 142 };
+    const span = Math.max(80, W - m.l - m.r);
+    const ix = k => m.l + span * (k - 2) / 10;
+    const barW = Math.min(28, Math.max(14, span * 0.085));
+    const hitW = Math.min(54, Math.max(24, span * 0.16));
+    const qy = val => m.t + (H - m.b - m.t) * (1 - (val - 0.3) / 0.7);
+    const latTop = H - m.b + 38, latH = m.b - 64;
+    const ly = sec => latTop + latH * (1 - sec / 5);
+    let g = "";
+
+    [0.4, 0.6, 0.8, 1.0].forEach(t => {
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${qy(t)}" y2="${qy(t)}" stroke="var(--border)" stroke-opacity=".22" stroke-width="1"/>`;
+      g += `<text x="${m.l - 7}" y="${qy(t) + 4}" text-anchor="end" font-size="11" font-weight="700" fill="var(--mute)">${t.toFixed(1)}</text>`;
+    });
+
+    if (v.faithMin > 0.755) {
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${qy(v.faithMin)}" y2="${qy(v.faithMin)}" stroke="var(--c3)" stroke-width="2" stroke-dasharray="6 4"/>`;
+      g += `<text x="${m.l + 4}" y="${qy(v.faithMin) - 6}" font-size="10.5" font-weight="700" fill="var(--c3)">FAITH >= ${v.faithMin.toFixed(2)}</text>`;
+    }
+
+    g += `<rect x="${ix(inspectedK) - barW * 0.75}" y="${m.t}" width="${barW * 1.5}" height="${H - m.t - 24}" fill="var(--c1)" opacity=".10" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 2"/>`;
+
+    K.filter(x => x.p95 > v.lim || x.f < v.faithMin).forEach(x => {
+      g += `<rect x="${ix(x.k) - barW * 0.58}" y="${m.t}" width="${barW * 1.16}" height="${H - m.t - 24}" fill="var(--c4)" opacity=".12"/>`;
+    });
+
+    if (pick) {
+      g += `<line x1="${ix(pick.k)}" x2="${ix(pick.k)}" y1="${m.t}" y2="${H - 24}" stroke="var(--float)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+    }
+
+    const last = K[K.length - 1];
+    SERIES.forEach(([key, , col]) => {
+      const pts = K.map(x => `${ix(x.k)},${qy(x[key])}`).join(" ");
+      g += `<polyline points="${pts}" fill="none" stroke="var(${col})" stroke-width="3"/>`;
+      K.forEach(x => {
+        const sz = x.k === inspectedK ? 10 : 7;
+        g += `<rect x="${ix(x.k) - sz / 2}" y="${qy(x[key]) - sz / 2}" width="${sz}" height="${sz}" fill="var(--bg)" stroke="var(${col})" stroke-width="2.5"/>`;
+      });
+    });
+
+    const labels = SERIES.map(([key, name, col]) => ({ y: qy(last[key]) + 4, name, col, v: last[key] })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 16);
+    labels.forEach(l => {
+      const lx = narrow ? Math.min(W - 6, ix(12) + 8) : ix(12) + 12;
+      const anchor = narrow ? "start" : "start";
+      const txt = narrow ? l.v.toFixed(2) : `${l.name.toUpperCase()} ${l.v.toFixed(2)}`;
+      g += `<text x="${narrow ? ix(12) + 8 : lx}" y="${l.y}" text-anchor="${anchor}" font-size="${narrow ? 10.5 : 11.5}" font-weight="700" fill="var(${l.col})">${txt}</text>`;
+    });
+
+    g += `<text x="${m.l}" y="${latTop - 10}" font-size="11" font-weight="700" fill="var(--mute)">P95 LATENCY (S)</text>`;
+    K.forEach(x => {
+      const bad = x.p95 > v.lim;
+      g += `<rect x="${ix(x.k) - barW / 2}" y="${ly(x.p95)}" width="${barW}" height="${latTop + latH - ly(x.p95)}" fill="${bad ? "var(--c4)" : "var(--c1)"}" stroke="var(--border)" stroke-width="1.5" opacity="${bad ? 0.65 : 0.9}"/>`;
+      g += `<text x="${ix(x.k)}" y="${ly(x.p95) - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${x.p95}</text>`;
+    });
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${ly(v.lim)}" y2="${ly(v.lim)}" stroke="var(--float)" stroke-width="2.5"/>`;
+    if (narrow) {
+      g += `<text x="${W - 8}" y="${ly(v.lim) - 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--float)">LIMIT ${v.lim.toFixed(1)}S</text>`;
+    } else {
+      g += `<text x="${ix(12) + 18}" y="${ly(v.lim) + 4}" font-size="11" font-weight="700" fill="var(--float)">LIMIT ${v.lim.toFixed(1)}S</text>`;
+    }
+
+    K.forEach(x => {
+      const isPick = pick && x.k === pick.k;
+      g += `<text x="${ix(x.k)}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="${isPick ? "var(--float)" : "var(--ink)"}">k=${x.k}</text>`;
+    });
+
+    K.forEach(x => {
+      g += `<rect data-hit-k="${x.k}" x="${ix(x.k) - hitW / 2}" y="${m.t}" width="${hitW}" height="${H - m.t}" fill="transparent" style="cursor:pointer"/>`;
+    });
+
+    s.innerHTML = g;
+    renderInspector(inspectedK);
+  }
+
+  $("trend").addEventListener("pointermove", e => {
+    const hit = e.target.closest("[data-hit-k]");
+    if (hit && +hit.dataset.hitK !== inspectedK) {
+      inspectedK = +hit.dataset.hitK;
+      drawTrend();
+    }
+  });
+  $("trend").addEventListener("click", e => {
+    const hit = e.target.closest("[data-hit-k]");
+    if (hit) {
+      inspectedK = +hit.dataset.hitK;
+      drawTrend();
+    }
+  });
+  document.querySelectorAll(".k-pill").forEach(btn => btn.addEventListener("click", () => {
+    inspectedK = +btn.dataset.k;
+    drawTrend();
+  }));
+
+  function renderLegend() {
+    $("trendLegend").innerHTML =
+      SERIES.map(([, n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("") +
+      `<span><i style="background:var(--float)"></i>Chosen k / SLA limit</span>`;
+  }
+
+  // ---------------- Numbers & Cost Table ----------------
+  function renderNumbers() {
+    const v = inputs(), pick = choose(v);
+    $("limOut").textContent = v.lim.toFixed(1) + " s";
+    $("faithOut").textContent = v.faithMin <= 0.755 ? "OFF" : `>= ${v.faithMin.toFixed(2)}`;
+
+    const k4 = K[1], k8 = K[2];
+    const marg48 = (cost(k8, v) - cost(k4, v)) / ((k8.ac - k4.ac) * v.vol);
+
+    if (pick) {
+      const head = (v.lim - pick.p95).toFixed(1);
+      const excluded = K.filter(s => s.p95 > v.lim || s.f < v.faithMin).map(s => `k=${s.k}`);
+      $("verdict").innerHTML =
+        `<b>CHOOSE k = ${pick.k}</b> — Correctness ${pick.ac.toFixed(2)}, Faithfulness ${pick.f.toFixed(2)}, ${rs(cost(pick, v))}/mo, <b>${head}s headroom</b>.` +
+        (excluded.length ? ` Excluded: ${excluded.join(", ")}.` : "") +
+        (pick.k === 8 && +head <= 0.15 ? ` <span class="note">(Thin headroom: auto-fallback to k=4 on p95 spikes and migrate to filter + rerank 12→4.)</span>` : "");
+      $("topSlaPill").textContent = `k=${pick.k} // ${pick.p95}s / ${v.lim.toFixed(1)}s`;
+      $("topSlaPill").classList.toggle("warn", +head <= 0.15);
+      $("headline").textContent = `USE k = ${pick.k} NOW. FILTER + RERANK 12 → 4 NEXT.`;
+    } else {
+      $("verdict").innerHTML = `<b>NO FEASIBLE k</b> — None meet latency <= ${v.lim.toFixed(1)}s and faithfulness >= ${v.faithMin.toFixed(2)}. Deploy filtered 12→4 reranker.`;
+      $("topSlaPill").textContent = "NO FEASIBLE k";
+      $("topSlaPill").classList.add("warn");
+      $("headline").textContent = "NO STATIC k MEETS LIMITS — UPGRADE RETRIEVAL.";
+    }
+
+    const figs = pick ? [
+      ["CHOSEN TODAY", `k = ${pick.k}`, "highest feasible correctness", true],
+      ["CORRECTNESS", pick.ac.toFixed(2), `${Math.round(pick.ac * v.vol).toLocaleString("en-IN")} correct / mo`, false],
+      ["FAITHFULNESS", pick.f.toFixed(2), `recall ${pick.cr.toFixed(2)} · prec ${pick.cp.toFixed(2)}`, false],
+      ["MONTHLY COST", rs(cost(pick, v)), `${(pick.tok * v.vol / 1e6).toLocaleString("en-IN", { maximumFractionDigits: 1 })}M tokens/mo`, false],
+      ["MARGINAL (4→8)", rs2(marg48), "per extra correct answer", false]
+    ] : [["STATUS", "NONE", "no k meets constraints", true]];
+
+    $("figs").innerHTML = figs.map(([lbl, val, sub, hit]) =>
+      `<div class="kpi ${hit ? "hit" : ""}">
+        <span class="kpi-label">${lbl}</span>
+        <b class="kpi-val">${val}</b>
+        <span class="kpi-sub">${sub}</span>
+      </div>`).join("");
+
+    $("costTable").innerHTML =
+      `<caption class="sr-only">Monthly input token cost and correctness across k = 2, 4, 8, 12</caption>` +
+      `<thead><tr><th>k</th><th class="n">Tokens/mo</th><th class="n">Cost/mo</th><th class="n">Correct/mo</th><th class="n">Cost/correct</th><th>Status</th></tr></thead><tbody>` +
+      K.map(s => {
+        const isPick = pick && s.k === pick.k;
+        const okLat = s.p95 <= v.lim;
+        const okFaith = s.f >= v.faithMin;
+        const out = !okLat || !okFaith;
+        const badge = isPick
+          ? `<span class="status-pill ok">[★] CHOSEN</span>`
+          : s.k === 12
+          ? `<span class="status-pill bad">[X] DOMINATED</span>`
+          : out
+          ? `<span class="status-pill bad">[X] EXCLUDED</span>`
+          : `<span class="status-pill mute">[OK] FEASIBLE</span>`;
+        const cMo = cost(s, v);
+        const corr = s.ac * v.vol;
+        return `<tr class="${isPick ? "pick" : ""} ${out ? "out" : ""}">
+          <th scope="row">k = ${s.k}</th>
+          <td class="n" data-label="Tokens/mo"><span class="strike">${(s.tok * v.vol / 1e6).toLocaleString("en-IN", { maximumFractionDigits: 1 })} M</span></td>
+          <td class="n" data-label="Cost/mo"><span class="strike">${rs(cMo)}</span></td>
+          <td class="n" data-label="Correct/mo"><span class="strike">${Math.round(corr).toLocaleString("en-IN")}</span></td>
+          <td class="n" data-label="Cost/correct">${rs2(cMo / corr)}</td>
+          <td data-label="Status">${badge}</td>
+        </tr>`;
+      }).join("") + `</tbody>`;
+
+    const steps = [[0, 1], [1, 2], [2, 3]].map(([a, b]) => {
+      const A = K[a], B = K[b], dc = cost(B, v) - cost(A, v), dn = (B.ac - A.ac) * v.vol;
+      return { lab: `${A.k} → ${B.k}`, dc, dn, per: dn > 0 ? dc / dn : null };
+    });
+    const maxPer = Math.max(...steps.filter(x => x.per).map(x => x.per), 0.01);
+    $("marg").innerHTML = steps.map(x => x.per
+      ? `<div class="mrow"><span>k ${x.lab}</span><div class="mbar-track"><div class="mbar" style="width:${Math.max(4, 100 * x.per / maxPer)}%"></div></div><b>${rs2(x.per)}</b></div>`
+      : `<div class="mrow"><span>k ${x.lab}</span><div class="mbar-track"><div class="mbar bad" style="width:100%"></div></div><b>DOMINATED</b></div>`).join("");
+
+    const s48 = steps[1], s812 = steps[2];
+    $("costInsight").innerHTML =
+      `<b>UNIT ECONOMICS:</b> k = 4 → 8 spends <b>+${rs(s48.dc)}/mo</b> for <b>+${Math.round(s48.dn).toLocaleString("en-IN")}</b> correct answers (<b>${rs2(s48.per)}</b> each — 7.5× steeper than k = 2 → 4 at ${rs2(steps[0].per)}). ` +
+      `k = 8 → 12 spends <b>+${rs(s812.dc)}/mo</b> and loses <b>${Math.abs(Math.round(s812.dn)).toLocaleString("en-IN")}</b> correct answers.`;
+  }
+
+  function setPreset(lim, faith, btnId) {
+    $("lim").value = lim;
+    $("faithMin").value = faith;
+    ["presetBase", "presetPeak", "presetFaith"].forEach(id => $(id).setAttribute("aria-pressed", String(id === btnId)));
+    all();
+  }
+  $("presetBase").addEventListener("click", () => setPreset(3.5, 0.75, "presetBase"));
+  $("presetPeak").addEventListener("click", () => setPreset(2.8, 0.75, "presetPeak"));
+  $("presetFaith").addEventListener("click", () => setPreset(3.5, 0.90, "presetFaith"));
+  document.querySelectorAll(".vol-preset").forEach(b => b.addEventListener("click", () => {
+    $("vol").value = b.dataset.vol;
+    all();
+  }));
+
+  // ---------------- Task 80.1 Inspector ----------------
+  function renderTask801() {
+    const k = +$("kq").value;
+    const filt = $("filt").checked;
+    const rerankSim = $("rerankSim").checked;
+    $("kqOut").textContent = "k = " + k;
+
+    let list = filt ? CH.filter(c => !c.old) : [...CH];
+    if (rerankSim) {
+      const priority = c => (c.r === 1 ? 0 : c.r === 3 ? 1 : c.r === 6 ? 2 : c.rel ? 3 : c.old ? 5 : 4);
+      list.sort((a, b) => priority(a) - priority(b) || a.r - b.r);
+    }
+
+    const top = list.slice(0, k);
+    const seenFacts = new Set();
+
+    $("chunks").innerHTML = list.map((c, idx) => {
+      const rank = idx + 1;
+      const inWindow = idx < k;
+      const newFacts = c.f.filter(f => !seenFacts.has(f));
+      if (inWindow) c.f.forEach(f => seenFacts.add(f));
+      const redundant = inWindow && c.rel && newFacts.length === 0;
+      const tag = c.old
+        ? `<span class="status-pill bad">[!] WITHDRAWN</span>`
+        : redundant
+        ? `<span class="status-pill warn">[↻] REDUNDANT · ${c.f.join(", ")}</span>`
+        : c.rel
+        ? `<span class="status-pill ok">[+] RELEVANT · ${c.f.join(", ")}</span>`
+        : `<span class="status-pill mute">NOISE</span>`;
+      return `<li class="${inWindow ? "" : "off"}"><span class="rank">${rank}</span><span>${esc(c.t)}</span>${tag}</li>`;
+    }).join("") + (filt ? `<li class="off"><span class="rank">—</span><span>Old 2022 scheme (withdrawn)</span><span class="status-pill ok">[OK] FILTERED</span></li>` : "");
+
+    const facts = [...new Set(top.flatMap(c => c.f))].sort();
+    const factDefs = [["F1", "Subsidy rate"], ["F2", "Max pond area"], ["F3", "Deadline"]];
+    $("factPills").innerHTML = factDefs.map(([code, name]) => {
+      const got = facts.includes(code);
+      return `<span class="fact-pill ${got ? "got" : ""}">${got ? "[✓]" : "[ ]"} ${code}: ${name}</span>`;
+    }).join("");
+
+    const rel = top.filter(c => c.rel).length;
+    const hits = [];
+    let seen = 0;
+    top.forEach((c, i) => { if (c.rel) { seen++; hits.push([seen, i + 1]); } });
+    const rw = hits.length ? hits.reduce((a, [s, i]) => a + s / i, 0) / hits.length : 0;
+
+    $("working").innerHTML =
+      `<div><span>Simple Precision = ${rel} / ${k}</span><b>${(rel / k).toFixed(3)}</b></div>` +
+      `<div><span>Rank-Weighted AP = mean(${hits.map(([s, i]) => `${s}/${i}`).join(", ") || "none"})</span><b>${rw.toFixed(3)}</b></div>` +
+      `<div><span>Context Recall = {${facts.join(", ") || "∅"}} / 3</span><b>${(facts.length / 3).toFixed(3)}</b></div>`;
+
+    const rows = [2, 4, 8].map(kk => {
+      const t = CH.slice(0, kk), r = t.filter(c => c.rel).length;
+      let s2 = 0; const h = [];
+      t.forEach((c, i) => { if (c.rel) { s2++; h.push(s2 / (i + 1)); } });
+      return [kk, r / kk, h.reduce((a, b) => a + b, 0) / h.length, new Set(t.flatMap(c => c.f)).size / 3];
+    });
+    $("t801").innerHTML =
+      `<thead><tr><th>k</th><th class="n">Simple P</th><th class="n">Rank-W AP</th><th class="n">Recall</th></tr></thead><tbody>` +
+      rows.map(([kk, p, w, r]) => `<tr><th scope="row">k = ${kk}</th><td class="n">${p.toFixed(2)}</td><td class="n">${w.toFixed(3)}</td><td class="n">${r.toFixed(2)}</td></tr>`).join("") +
+      `</tbody>`;
+  }
+
+  // ---------------- Retrieval Lab ----------------
+  function renderLab() {
+    const L = window.LAB;
+    if (!L || !L.results) {
+      $("lab").innerHTML = `<tbody><tr><td class="note">Lab data not found. Run <code>python3 -m rag_k lab</code>.</td></tr></tbody>`;
+      return;
+    }
+    $("labBadge").textContent = `${L.results.length} runs`;
+    $("labNote").textContent = `${L.questions} questions, ${L.chunks} chunks (${L.withdrawn_chunks} withdrawn). Highlighted = target pipeline. Click headers to sort.`;
+
+    const q = ($("labFilter").value || "").trim().toLowerCase();
+    let rows = L.results.filter(r => !q || r.strategy.toLowerCase().includes(q));
+    if (labSort.key) {
+      rows = [...rows].sort((a, b) => {
+        const av = a[labSort.key], bv = b[labSort.key];
+        return (typeof av === "string" ? av.localeCompare(bv) : av - bv) * labSort.dir;
+      });
+    }
+
+    const cols = [
+      ["strategy", "Strategy", false],
+      ["recall", "Recall", true],
+      ["precision", "Precision", true],
+      ["rank_weighted", "Rank-W", true],
+      ["withdrawn_exposure", "Withdrawn", true],
+      ["avg_chunks", "Chunks", true],
+      ["avg_tokens", "Tokens", true]
+    ];
+    const head = `<thead><tr>` +
+      cols.map(([k, lbl, num]) => {
+        const sortAttr = labSort.key === k ? (labSort.dir === 1 ? "ascending" : "descending") : "none";
+        return `<th class="${num ? "n" : ""}"><button type="button" class="sort-btn" data-sort="${k}" aria-sort="${sortAttr}">${lbl}</button></th>`;
+      }).join("") +
+      `<th>Profile</th><th>Audit</th></tr></thead>`;
+
+    const best = "filter + rerank 12→4";
+    const body = `<tbody>` + rows.map(r => {
+      const isPick = r.strategy === best;
+      const wPct = Math.round(r.withdrawn_exposure * 100);
+      const wBadge = wPct === 0
+        ? `<span class="status-pill ok">0%</span>`
+        : `<span class="status-pill bad">[!] ${wPct}%</span>`;
+      return `<tr class="${isPick ? "pick" : ""}">
+        <th scope="row">${esc(r.strategy)}${isPick ? " [★]" : ""}</th>
+        <td class="n" data-label="Recall">${(+r.recall).toFixed(3)}</td>
+        <td class="n" data-label="Precision">${(+r.precision).toFixed(3)}</td>
+        <td class="n" data-label="Rank-W">${(+r.rank_weighted).toFixed(3)}</td>
+        <td class="n" data-label="Withdrawn">${wBadge}</td>
+        <td class="n" data-label="Chunks">${esc(r.avg_chunks)}</td>
+        <td class="n" data-label="Tokens">${esc(r.avg_tokens)}</td>
+        <td data-label="Profile"><div class="lab-bars">
+          <div class="lab-bar" style="width:${r.recall * 100}%;background:var(--c2)" title="Recall ${(+r.recall).toFixed(3)}"></div>
+          <div class="lab-bar" style="width:${r.precision * 100}%;background:var(--c1)" title="Precision ${(+r.precision).toFixed(3)}"></div>
+          <div class="lab-bar" style="width:${Math.max(2, r.withdrawn_exposure * 100)}%;background:var(--c4)" title="Withdrawn ${wPct}%"></div>
+        </div></td>
+        <td data-label="Audit"><button type="button" class="inspect-btn" data-strategy="${esc(r.strategy)}">INSPECT 30Q</button></td>
+      </tr>`;
+    }).join("") + `</tbody>`;
+
+    $("lab").innerHTML = `<caption class="sr-only">Retrieval lab results across strategies</caption>` + head + body;
+  }
+
+  $("lab").addEventListener("click", e => {
+    const sortBtn = e.target.closest("[data-sort]");
+    if (sortBtn) {
+      const k = sortBtn.dataset.sort;
+      labSort = labSort.key === k ? { key: k, dir: -labSort.dir } : { key: k, dir: k === "strategy" ? 1 : -1 };
+      renderLab();
+      return;
+    }
+    const inspBtn = e.target.closest("[data-strategy]");
+    if (inspBtn) openInspector(inspBtn.dataset.strategy);
+  });
+  $("labFilter").addEventListener("input", renderLab);
+
+  // ---------------- Native Modal Inspector ----------------
+  const dlg = $("labInspector");
+
+  function renderDialogBody() {
+    const L = window.LAB;
+    if (!L || !activeLabStrategy) return;
+    const strat = L.results.find(r => r.strategy === activeLabStrategy);
+    if (!strat) return;
+    $("inspectorTitle").textContent = `AUDIT // ${strat.strategy}`;
+    $("inspectorMeta").textContent =
+      `Recall ${(+strat.recall).toFixed(3)} · Precision ${(+strat.precision).toFixed(3)} · Rank-W ${(+strat.rank_weighted).toFixed(3)} · Withdrawn ${Math.round(strat.withdrawn_exposure * 100)}%`;
+
+    let qs = strat.per_question || [];
+    if (activeQFilter === "withdrawn") qs = qs.filter(q => q.withdrawn);
+    if (activeQFilter === "missed") qs = qs.filter(q => q.recall < 0.999);
+
+    if (!qs.length) {
+      $("inspectorBody").innerHTML = `<p class="note">No questions match this filter.</p>`;
+      return;
+    }
+    $("inspectorBody").innerHTML = qs.map(q => `
+      <div class="q-card ${q.withdrawn ? "exposed" : ""}">
+        <div class="q-top">
+          <b>${esc(q.id)} // ${q.tokens} TOKENS</b>
+          <span>
+            Recall <b>${(+q.recall).toFixed(2)}</b> · P <b>${(+q.precision).toFixed(2)}</b> ·
+            ${q.withdrawn ? `<span class="status-pill bad">[!] WITHDRAWN EXPOSED</span>` : `<span class="status-pill ok">[OK] CLEAN</span>`}
+          </span>
+        </div>
+        <div class="chunk-chips">
+          ${q.chunks.map((cid, i) => {
+            const old = L.chunk_status && L.chunk_status[cid] === "withdrawn";
+            const title = (L.chunk_titles && L.chunk_titles[cid]) || cid;
+            return `<span class="chunk-chip ${old ? "old" : ""}">#${i + 1} ${esc(cid)}: ${esc(title)}${old ? " (WITHDRAWN)" : ""}</span>`;
+          }).join("")}
+        </div>
+      </div>`).join("");
+  }
+
+  function openInspector(strategyName) {
+    activeLabStrategy = strategyName;
+    activeQFilter = "all";
+    document.querySelectorAll(".q-filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.qf === "all")));
+    renderDialogBody();
+    dlg.showModal();
+  }
+
+  document.querySelectorAll(".q-filter").forEach(btn => btn.addEventListener("click", () => {
+    activeQFilter = btn.dataset.qf;
+    document.querySelectorAll(".q-filter").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    renderDialogBody();
+  }));
+  dlg.addEventListener("close", () => { dlg.returnValue = ""; });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, d) => {
+      const r = d.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dlg.addEventListener("pointerdown", e => { pressedOutside = outside(e, dlg); });
+    dlg.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+  }
+
+  function all() {
+    renderNumbers();
+    drawTrend();
+  }
+  ["lim", "faithMin", "vol", "price"].forEach(id => $(id).addEventListener("input", () => {
+    ["presetBase", "presetPeak", "presetFaith"].forEach(p => $(p).setAttribute("aria-pressed", "false"));
+    all();
+  }));
+  ["kq", "filt", "rerankSim"].forEach(id => $(id).addEventListener("input", renderTask801));
+  ["filt", "rerankSim"].forEach(id => $(id).addEventListener("change", renderTask801));
+
+  new ResizeObserver(drawTrend).observe($("trend"));
+  renderLegend();
+  all();
+  renderTask801();
+  renderLab();
+})();
+</script>
+</body>
+</html>

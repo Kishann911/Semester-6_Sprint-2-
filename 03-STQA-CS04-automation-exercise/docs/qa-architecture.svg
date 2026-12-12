@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 255" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="860" height="255" rx="14" fill="#1b1f25"/>
+  <rect x="0" y="0" width="860" height="36" rx="10" fill="#2e333b" stroke="#6b7280"/>
+  <text x="20" y="23" fill="#f3c18c" font-size="13" font-weight="800">LAYERED E-COMMERCE QA ARCHITECTURE &amp; CI/CD PIPELINE</text>
+
+  <defs>
+    <marker id="stArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#f3c18c"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="52" width="180" height="46" rx="8" fill="#272c35" stroke="#b47a44" stroke-width="1.5"/>
+  <text x="110" y="71" fill="#f3c18c" font-size="11" font-weight="800" text-anchor="middle">Jenkinsfile Pipeline</text>
+  <text x="110" y="87" fill="#d1d5db" font-size="9.5" text-anchor="middle">Maven + Cypress + JMeter</text>
+
+  <rect x="228" y="52" width="380" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="418" y="71" fill="#78350f" font-size="11" font-weight="800" text-anchor="middle">TestNG Suites (smoke · regression · api · testng)</text>
+  <text x="418" y="87" fill="#92400e" font-size="9.5" text-anchor="middle">42 Automated Runs · 3 Parallel Threads · Smart Retry</text>
+
+  <rect x="636" y="52" width="204" height="46" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="738" y="71" fill="#a7f3d0" font-size="11" font-weight="800" text-anchor="middle">ExtentReports 5 + PNGs</text>
+  <text x="738" y="87" fill="#d1fae5" font-size="9.5" text-anchor="middle">Surefire XML + Screenshots</text>
+
+  <rect x="80" y="118" width="270" height="50" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="215" y="138" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">UI Tests (20 TCs) &#8594; 14 POM Pages</text>
+  <text x="215" y="155" fill="#bfdbfe" font-size="9.5" text-anchor="middle">Explicit Waits Only + 4 Components</text>
+
+  <rect x="378" y="118" width="250" height="50" rx="8" fill="#4c1d95" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="503" y="138" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">API Tests (16 TCs) &#8594; REST Assured</text>
+  <text x="503" y="155" fill="#ddd6fe" font-size="9.5" text-anchor="middle">14 Endpoints + Datafaker User Cleanup</text>
+
+  <rect x="652" y="118" width="188" height="114" rx="8" fill="#272c35" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="746" y="138" fill="#f9fafb" font-size="10.5" font-weight="800" text-anchor="middle">Companion QA Stack</text>
+  <rect x="664" y="148" width="164" height="34" rx="5" fill="#065f46"/>
+  <text x="746" y="169" fill="#a7f3d0" font-size="9.5" font-weight="700" text-anchor="middle">Cypress 13 E2E (TC_CYP_01)</text>
+  <rect x="664" y="188" width="164" height="34" rx="5" fill="#7f1d1d"/>
+  <text x="746" y="209" fill="#fecaca" font-size="9.5" font-weight="700" text-anchor="middle">JMeter 5.6 (3 Load Plans)</text>
+
+  <rect x="80" y="188" width="548" height="44" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+  <text x="354" y="207" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle">ThreadLocal DriverFactory + DNS AdBlocker &#8594; automationexercise.com</text>
+  <text x="354" y="223" fill="#e5e7eb" font-size="9.5" text-anchor="middle">Cross-Layer Oracle: UI Search == REST API Search · 4 Live Defects Reproduced (BUG-01..04)</text>
+
+  <line x1="200" y1="75" x2="226" y2="75" stroke="#f3c18c" stroke-width="2" marker-end="url(#stArr)"/>
+  <line x1="608" y1="75" x2="634" y2="75" stroke="#f3c18c" stroke-width="2" marker-end="url(#stArr)"/>
+  <line x1="300" y1="98" x2="230" y2="116" stroke="#f3c18c" stroke-width="1.8" marker-end="url(#stArr)"/>
+  <line x1="490" y1="98" x2="503" y2="116" stroke="#f3c18c" stroke-width="1.8" marker-end="url(#stArr)"/>
+  <line x1="215" y1="168" x2="215" y2="186" stroke="#f3c18c" stroke-width="1.8" marker-end="url(#stArr)"/>
+  <line x1="503" y1="168" x2="503" y2="186" stroke="#f3c18c" stroke-width="1.8" marker-end="url(#stArr)"/>
+</svg>

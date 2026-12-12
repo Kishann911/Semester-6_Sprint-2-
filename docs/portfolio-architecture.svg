@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="280" rx="16" fill="url(#bg)"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="0" y1="70" x2="920" y2="70"/><line x1="0" y1="140" x2="920" y2="140"/><line x1="0" y1="210" x2="920" y2="210"/>
+  </g>
+  <!-- Top Hub -->
+  <rect x="230" y="18" width="460" height="46" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="460" y="38" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">ITM SKILLS UNIVERSITY · SEMESTER 6 SPRINT 2 EXAM</text>
+  <text x="460" y="54" fill="#93c5fd" font-size="10.5" font-weight="600" text-anchor="middle">Kishan Ravindranath Ojha · Roll No: 1500096724160 · Cohort: Mark Zuckerberg</text>
+
+  <!-- Connector lines -->
+  <path d="M460,64 L460,82 M160,82 L760,82 M160,82 L160,104 M460,82 L460,104 M760,82 L760,104" stroke="#475569" stroke-width="2" fill="none"/>
+
+  <!-- Card 1: RAG -->
+  <rect x="24" y="104" width="272" height="154" rx="14" fill="url(#g1)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="42" y="128" fill="#67e8f9" font-size="10.5" font-weight="800">01 · LLMs, RAG &amp; AGENTIC AI</text>
+  <text x="42" y="149" fill="#ffffff" font-size="14" font-weight="800">PS 60 · Choosing k in RAG</text>
+  <text x="42" y="168" fill="#cbd5e1" font-size="10.5">Chilika Fisheries Assistant</text>
+  <rect x="42" y="184" width="236" height="56" rx="8" fill="#071928" fill-opacity="0.75" stroke="#0891b2"/>
+  <text x="54" y="203" fill="#34d399" font-size="11" font-weight="700">k = 8 Stop-Gap · Rs. 1.20/extra ans</text>
+  <text x="54" y="219" fill="#e2e8f0" font-size="10">Filter + Rerank 12&#8594;4: 0% withdrawn</text>
+  <text x="54" y="233" fill="#94a3b8" font-size="9.5">Python Stdlib · 18/18 Tests · Dashboard</text>
+
+  <!-- Card 2: DSA -->
+  <rect x="324" y="104" width="272" height="154" rx="14" fill="url(#g2)" stroke="#facc15" stroke-width="1.5"/>
+  <text x="342" y="128" fill="#fde047" font-size="10.5" font-weight="800">02 · DATA STRUCTURES &amp; ALG. III</text>
+  <text x="342" y="149" fill="#ffffff" font-size="14" font-weight="800">CS 35 · Aho&#8211;Corasick Filter</text>
+  <text x="342" y="168" fill="#cbd5e1" font-size="10.5">Multi-Language Content Moderation</text>
+  <rect x="342" y="184" width="236" height="56" rx="8" fill="#0f172a" fill-opacity="0.75" stroke="#eab308"/>
+  <text x="354" y="203" fill="#fde047" font-size="11" font-weight="700">O(n + z) Scan · 15.4&#215; Faster @ 20k</text>
+  <text x="354" y="219" fill="#e2e8f0" font-size="10">10 Scripts · NFKD + Origin Offset Map</text>
+  <text x="354" y="233" fill="#94a3b8" font-size="9.5">44/44 Tests · Benchmark · Live Visualizer</text>
+
+  <!-- Card 3: STQA -->
+  <rect x="624" y="104" width="272" height="154" rx="14" fill="url(#g3)" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="642" y="128" fill="#fdba74" font-size="10.5" font-weight="800">03 · SOFTWARE TESTING &amp; QA</text>
+  <text x="642" y="149" fill="#ffffff" font-size="14" font-weight="800">CS 04 · E-Commerce QA Suite</text>
+  <text x="642" y="168" fill="#cbd5e1" font-size="10.5">AutomationExercise.com + 14 APIs</text>
+  <rect x="642" y="184" width="236" height="56" rx="8" fill="#18181b" fill-opacity="0.8" stroke="#ea580c"/>
+  <text x="654" y="203" fill="#34d399" font-size="11" font-weight="700">42/42 TestNG · 100% RTM (28 Reqs)</text>
+  <text x="654" y="219" fill="#e2e8f0" font-size="10">Selenium + REST Assured + Cypress + JMeter</text>
+  <text x="654" y="233" fill="#fda4af" font-size="9.5">4 Live Defects Found · Jenkins Pipeline</text>
+</svg>

@@ -1,0 +1,28 @@
+id,phrase,language,category,severity,whole_word
+101,free money,en,scam,3,false
+102,money,en,finance-keyword,1,true
+103,easy money,en,scam,3,false
+104,click here,en,phishing,2,false
+105,share your otp,en,phishing,3,false
+106,otp,en,phishing-keyword,1,true
+107,lottery winner,en,scam,3,false
+108,crypto giveaway,en,scam,3,false
+109,giveaway,en,promo-keyword,1,true
+201,मुफ्त इनाम,hi,scam,3,false
+202,जल्दी पैसा,hi,scam,3,false
+203,पैसा,hi,finance-keyword,1,false
+204,लॉटरी,hi,scam-keyword,2,false
+301,मोफत बक्षीस,mr,scam,3,false
+401,ମାଗଣା ପୁରସ୍କାର,or,scam,3,false
+402,ପୁରସ୍କାର,or,promo-keyword,1,false
+501,dinero fácil,es,scam,3,false
+502,haz clic aquí,es,phishing,2,false
+601,argent facile,fr,scam,3,false
+602,cliquez ici,fr,phishing,2,false
+701,großer gewinn,de,scam,3,false
+801,免费领取,zh,scam,3,false
+802,点击这里,zh,phishing,2,false
+901,今すぐクリック,ja,phishing,2,false
+1001,اربح الآن,ar,scam,3,false
+1101,💰💰,emoji,scam-signal,1,false
+1103,easymoney,en,scam,3,false

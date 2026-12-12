@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  var savedScheme = localStorage.getItem("color-scheme");
+  if (savedScheme === "light" || savedScheme === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+  }
+} catch (e) {}
+</script>
+<title>Aho–Corasick Visualizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f7f5, #090d0c);
+  --surface: light-dark(#ffffff, #101715);
+  --panel: light-dark(#eaf1ed, #161f1c);
+  --mint: light-dark(#e4f6ec, #10281f);
+  --mint-edge: light-dark(#b9e4cd, #1f4b3b);
+  --ink: light-dark(#0d1814, #eaf4ef);
+  --mute: light-dark(#4d5e58, #94a8a0);
+  --line: light-dark(#d5e1db, #23322c);
+  --line-strong: light-dark(#9ab0a7, #384e45);
+  --deep: light-dark(#09734d, #34d399);
+  --on-deep: light-dark(#ffffff, #051810);
+  --fail: light-dark(#7c8984, #6f8079);
+  --fail-hot: light-dark(#c2540a, #fbbf24);
+  --fail-soft: light-dark(#fff2e5, #2b1f09);
+  --hot: light-dark(#0d1814, #5fe0a0);
+  --hotink: light-dark(#ffffff, #051810);
+  --grid-dot: light-dark(rgba(13, 24, 20, 0.09), rgba(234, 244, 239, 0.08));
+  --shadow: light-dark(0 1px 2px rgba(13, 24, 20, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35));
+  --scroll-track: light-dark(#e9efec, #141c19);
+  --scroll-thumb: light-dark(#8ea199, #455951);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --cell-w: 38px;
+  --cell-gap: 4px;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+html {
+  accent-color: var(--deep);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html, body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, .fig-num {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  line-height: 1.1;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+code, .mono {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ---------- Header ---------- */
+.top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 16px clamp(16px, 3vw, 32px);
+}
+
+.top-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  flex: 1 1 300px;
+  max-width: min(64ch, 100%);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  background: var(--mint);
+  border: 1px solid var(--mint-edge);
+  padding: 4px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.top p {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.top-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  min-width: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat b {
+  font: 700 20px/1.05 "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat.accent b {
+  color: var(--deep);
+}
+
+/* Theme toggle */
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: var(--panel);
+}
+
+.theme-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.theme-btn .for-light { display: none; align-items: center; gap: 6px; }
+.theme-btn .for-dark { display: inline-flex; align-items: center; gap: 6px; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .for-light { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .for-dark { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-btn .for-light { display: inline-flex; }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-btn .for-dark { display: none; }
+}
+
+/* ---------- Workspace Grid ---------- */
+.wrap {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 3vw, 32px) 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 336px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* ---------- Controls Sidebar ---------- */
+.ctl {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ctl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--mint);
+  border: 1px solid var(--mint-edge);
+  border-radius: var(--radius-sm);
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  display: block;
+}
+
+.field-hint {
+  font-size: 11.5px;
+  color: var(--mute);
+}
+
+textarea,
+input[type="text"],
+select {
+  width: 100%;
+  font: 14px/1.45 Inter, system-ui, sans-serif;
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+textarea,
+input[type="text"] {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 13.5px;
+}
+
+textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+select {
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+textarea:focus-visible,
+input:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  min-height: 36px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--deep);
+  cursor: pointer;
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 600 14px/1 Inter, system-ui, sans-serif;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+button.btn.primary {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--on-deep);
+}
+
+button.btn.secondary {
+  background: var(--panel);
+}
+
+button.btn:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+button.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.kbd {
+  font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  color: var(--mute);
+  background: var(--panel);
+}
+
+button.btn.primary .kbd {
+  border-color: color-mix(in srgb, var(--on-deep) 35%, transparent);
+  color: var(--on-deep);
+  background: transparent;
+}
+
+.speed-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.speed-row label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--deep);
+  height: 36px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.speed-val {
+  font: 600 12.5px/1 "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.warn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--fail-soft);
+  border: 1px solid color-mix(in srgb, var(--fail-hot) 40%, transparent);
+  color: var(--fail-hot);
+}
+
+.warn:empty {
+  display: none;
+}
+
+.note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mute);
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Stage Cards ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pill.live {
+  background: var(--mint);
+  border-color: var(--mint-edge);
+  color: var(--deep);
+}
+
+.pill.inspect {
+  color: var(--mute);
+  font-weight: 500;
+}
+
+/* ---------- Automaton Graph ---------- */
+.fig {
+  position: relative;
+  min-block-size: 310px;
+  block-size: clamp(310px, 43dvh, 460px);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.fig > svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+svg text {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  font-family: "Space Grotesk", Inter, sans-serif;
+}
+
+.node-g {
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--mute);
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.legend-ring {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink);
+  margin-inline: 2px;
+}
+
+/* ---------- Tape & Lanes ---------- */
+.tape-box {
+  padding: 16px 16px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+}
+
+.tape {
+  display: flex;
+  gap: var(--cell-gap);
+  width: max-content;
+  padding-top: 10px;
+}
+
+.cell {
+  width: var(--cell-w);
+  text-align: center;
+  flex: none;
+  position: relative;
+}
+
+.cell .ch {
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 7px;
+  font: 600 17px "Space Grotesk", "JetBrains Mono", monospace;
+  background: var(--panel);
+  color: var(--mute);
+}
+
+.cell .ix {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell.done .ch {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cell.now .ch {
+  border-style: solid;
+  border-color: var(--hot);
+  background: var(--hot);
+  color: var(--hotink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--deep) 25%, transparent);
+}
+
+.cell.now .ix {
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.cell.now::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--deep);
+}
+
+.lanes {
+  position: relative;
+  margin-top: 8px;
+}
+
+.bar {
+  position: absolute;
+  height: 24px;
+  border-radius: 5px;
+  background: var(--deep);
+  color: var(--on-deep);
+  font: 600 12px/24px "JetBrains Mono", Inter, monospace;
+  padding: 0 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Lower Split ---------- */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.scroll-box {
+  max-height: 250px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+#log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+
+#log li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 8px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+
+#log li:last-child {
+  border-bottom: 0;
+}
+
+#log li:first-child {
+  background: var(--mint);
+  border-left-color: var(--deep);
+  font-weight: 500;
+}
+
+.log-step {
+  font: 700 11px/1 "JetBrains Mono", monospace;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--mute);
+}
+
+#log li:first-child .log-step {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--on-deep);
+}
+
+.log-hop {
+  color: var(--fail-hot);
+  font-weight: 600;
+}
+
+.log-emit {
+  color: var(--deep);
+  font-weight: 600;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 1;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+td.n, th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover td {
+  background: var(--panel);
+}
+
+.id-tag {
+  display: inline-block;
+  font: 700 12px/1 "JetBrains Mono", monospace;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--mint);
+  border: 1px solid var(--mint-edge);
+  color: var(--deep);
+}
+
+.empty-cell {
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+
+/* ---------- Responsive & Preferences ---------- */
+@media (max-width: 960px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    order: -1;
+  }
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .stats {
+    width: 100%;
+  }
+  .stat {
+    flex: 1 1 82px;
+    min-width: 0;
+    padding: 6px 9px;
+  }
+  .btn-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell .ch, circle, path {
+    transition: fill 0.16s ease, background-color 0.16s ease, stroke 0.16s ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .card, .ctl, .ctl-group, .stat, button.btn, .pill {
+    border: 1px solid CanvasText;
+  }
+  .cell.now .ch {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .bar {
+    background: Highlight;
+    color: HighlightText;
+    border: 1px solid CanvasText;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="kicker">DSA · Multi-Pattern Automaton</div>
+      <h1>Aho–Corasick, one character at a time</h1>
+      <p>Edit blocked phrases and a post. Watch goto edges, dashed failure links, and green output links catch every overlapping match in a single pass.</p>
+    </div>
+    <div class="top-right">
+      <div class="stats" id="stats" aria-label="Automaton metrics"></div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">
+        <span class="for-dark">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="for-light">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="ctl" aria-label="Automaton controls">
+    <div class="ctl-group">
+      <div>
+        <div class="field-head">
+          <label for="preset">Preset example</label>
+        </div>
+        <select id="preset">
+          <option value="textbook">Textbook: he, she, his, hers</option>
+          <option value="suffix">Suffix chain: abcd, bcd, cd, d</option>
+          <option value="repeat">Repeats: a, aa, aaa</option>
+          <option value="spam">Spam filter: free money, money, mon, ey</option>
+          <option value="multi">Multi-language: पैसा, 免费, money</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="field-head">
+          <label for="patterns">Patterns (one per line)</label>
+          <span class="field-hint">IDs #0, #1, …</span>
+        </div>
+        <textarea id="patterns" spellcheck="false"></textarea>
+      </div>
+
+      <div>
+        <div class="field-head">
+          <label for="text">Post to scan</label>
+          <span class="field-hint">Enter to rebuild</span>
+        </div>
+        <input type="text" id="text" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="fold" checked> Ignore case</label>
+      <label class="check"><input type="checkbox" id="rootLinks"> Show failure links to root</label>
+    </div>
+
+    <div class="btn-grid">
+      <button type="button" class="btn primary" id="build">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>Build</span>
+      </button>
+      <button type="button" class="btn secondary" id="reset">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset</span>
+      </button>
+      <button type="button" class="btn" id="step">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        <span>Step</span>
+        <kbd class="kbd">→</kbd>
+      </button>
+      <button type="button" class="btn" id="play">
+        <svg aria-hidden="true" id="playIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span id="playLabel">Play</span>
+      </button>
+    </div>
+
+    <div class="speed-row">
+      <label for="speed">Playback speed</label>
+      <input type="range" id="speed" min="1" max="10" value="5">
+      <output class="speed-val" id="speedOut" for="speed">5×</output>
+    </div>
+
+    <p class="warn" id="msg" role="status" aria-live="polite"></p>
+    <p class="note">The cursor never moves backwards in the post. Total failure hops cannot exceed characters read, keeping the scan linear in <code>O(n + z)</code>.</p>
+  </aside>
+
+  <main class="stage">
+    <section class="card" aria-labelledby="graphTitle">
+      <div class="card-head">
+        <div class="card-title-row">
+          <h2 id="graphTitle">Automaton Trie</h2>
+          <span class="pill live" id="stateBadge">State 0 · "root"</span>
+        </div>
+        <span class="pill inspect" id="inspectBadge">Hover a state to inspect links</span>
+      </div>
+      <div class="fig" id="fig">
+        <svg id="svg" role="img" aria-label="Trie with failure and output links"></svg>
+      </div>
+      <div class="legend" aria-label="Graph legend">
+        <span class="legend-item"><i class="legend-line" style="border-color:var(--ink)"></i>goto edge (trie)</span>
+        <span class="legend-item"><i class="legend-line" style="border-color:var(--fail);border-top-style:dashed"></i>failure link</span>
+        <span class="legend-item"><i class="legend-line" style="border-color:var(--fail-hot);border-top-style:dashed;border-top-width:2.5px"></i>active failure hop</span>
+        <span class="legend-item"><i class="legend-line" style="border-color:var(--deep);border-top-style:dotted;border-top-width:2.5px"></i>output link</span>
+        <span class="legend-item"><i class="legend-ring"></i>pattern end</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tapeTitle">
+      <div class="card-head">
+        <div class="card-title-row">
+          <h2 id="tapeTitle">Input Tape &amp; Match Spans</h2>
+        </div>
+        <span class="pill" id="tapeMeta">0 / 0 read</span>
+      </div>
+      <div class="tape-box" id="tapeBox">
+        <div class="tape" id="tape"></div>
+        <div class="lanes" id="lanes"></div>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="card" aria-labelledby="logTitle">
+        <div class="card-head">
+          <h2 id="logTitle">What just happened</h2>
+          <span class="pill" id="logCount">0 steps</span>
+        </div>
+        <div class="scroll-box">
+          <ol id="log"></ol>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="matchTitle">
+        <div class="card-head">
+          <h2 id="matchTitle">Matches</h2>
+          <span class="pill live" id="matchCount">0 found</span>
+        </div>
+        <div class="scroll-box">
+          <table>
+            <caption class="visually-hidden">Matched patterns and their half-open index spans</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Pattern</th>
+                <th scope="col" class="n">Start</th>
+                <th scope="col" class="n">End</th>
+              </tr>
+            </thead>
+            <tbody id="mt"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+{
+const PRESETS = {
+  textbook: {p: "he\nshe\nhis\nhers", t: "ushers"},
+  suffix:   {p: "abcd\nbcd\ncd\nd", t: "xabcdx"},
+  repeat:   {p: "a\naa\naaa", t: "aaaa"},
+  spam:     {p: "free money\nmoney\nmon\ney", t: "FREE MONEY!"},
+  multi:    {p: "पैसा\n免费\nmoney", t: "money 免费 पैसा"}
+};
+const MAX_NODES = 70;
+const CELL_STRIDE = 42;
+const CELL_GAP = 4;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const shown = ch => ch === " " ? "␣" : (/\p{M}/u.test(ch) ? "◌" + ch : ch);
+
+// ---------- theme toggle (system / light / dark override) ----------
+const metaScheme = document.querySelector('meta[name="color-scheme"]');
+const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getStoredScheme() {
+  try {
+    const v = localStorage.getItem("color-scheme");
+    return (v === "light" || v === "dark") ? v : null;
+  } catch { return null; }
+}
+
+function applyScheme(stored) {
+  metaScheme.content = stored ?? "light dark";
+}
+
+$("themeToggle").addEventListener("click", () => {
+  const sys = darkMQ.matches ? "dark" : "light";
+  const current = getStoredScheme() ?? sys;
+  const target = current === "dark" ? "light" : "dark";
+  try {
+    if (target === sys) localStorage.removeItem("color-scheme");
+    else localStorage.setItem("color-scheme", target);
+  } catch {}
+  applyScheme(target === sys ? null : target);
+});
+
+window.addEventListener("storage", e => {
+  if (e.key === "color-scheme") applyScheme(getStoredScheme());
+});
+
+// ---------- the automaton (same algorithm as aho_corasick/automaton.py) ----------
+function buildAutomaton(patterns) {
+  const nodes = [{children: new Map(), fail: 0, out: 0, outputs: [], depth: 0, parent: -1, ch: ""}];
+  patterns.forEach((pat, id) => {
+    let v = 0;
+    for (const ch of pat) {
+      if (!nodes[v].children.has(ch)) {
+        nodes.push({children: new Map(), fail: 0, out: 0, outputs: [], depth: nodes[v].depth + 1, parent: v, ch});
+        nodes[v].children.set(ch, nodes.length - 1);
+      }
+      v = nodes[v].children.get(ch);
+    }
+    nodes[v].outputs.push(id);
+  });
+  const queue = [...nodes[0].children.values()];
+  for (let qi = 0; qi < queue.length; qi++) {
+    const u = queue[qi];
+    for (const [ch, v] of nodes[u].children) {
+      let f = nodes[u].fail;
+      while (f !== 0 && !nodes[f].children.has(ch)) f = nodes[f].fail;
+      const target = nodes[f].children.get(ch) ?? 0;
+      nodes[v].fail = target;
+      nodes[v].out = nodes[target].outputs.length ? target : nodes[target].out;
+      queue.push(v);
+    }
+  }
+  return nodes;
+}
+
+// ---------- state ----------
+let nodes = [], patterns = [], chars = [], pos = 0, state = 0, hopStart = 0, hops = [], matches = [], totalHops = 0, log = [], timer = null, emitNodes = [];
+
+function prep(s) { return $("fold").checked ? s.toLowerCase() : s; }
+function label(v) { let s = ""; while (v > 0) { s = nodes[v].ch + s; v = nodes[v].parent; } return s || "root"; }
+
+function build() {
+  stop();
+  patterns = $("patterns").value.split("\n").map(s => s.replace(/\r/g, "")).filter(s => s.length);
+  const keys = patterns.map(prep);
+  nodes = buildAutomaton(keys);
+  chars = Array.from($("text").value);
+  pos = 0; state = 0; hops = []; matches = []; totalHops = 0; emitNodes = [];
+  log = [`<span class="log-step">INIT</span><span>Built <b>${nodes.length}</b> states from <b>${patterns.length}</b> patterns. Press Step or Play.</span>`];
+  $("msg").textContent = nodes.length > MAX_NODES
+    ? `${nodes.length} states: the diagram gets crowded, but the scan still runs in linear time.`
+    : (patterns.length ? "" : "Add at least one pattern to build the trie.");
+  render();
+}
+
+function step() {
+  if (pos >= chars.length) { stop(); return false; }
+  const raw = chars[pos], ch = prep(raw);
+  const from = state;
+  hopStart = state;
+  hops = [];
+  while (state !== 0 && !nodes[state].children.has(ch)) {
+    state = nodes[state].fail;
+    hops.push(state);
+  }
+  state = nodes[state].children.get(ch) ?? 0;
+  totalHops += hops.length;
+  const found = [];
+  emitNodes = [];
+  let v = nodes[state].outputs.length ? state : nodes[state].out;
+  while (v !== 0) {
+    emitNodes.push(v);
+    for (const id of nodes[v].outputs) {
+      found.push({id, pat: patterns[id], start: pos + 1 - nodes[v].depth, end: pos + 1});
+    }
+    v = nodes[v].out;
+  }
+  matches.push(...found);
+
+  const parts = [
+    `<span class="log-step">i=${pos}</span>`,
+    `<span>Read <code>“${esc(shown(raw))}”</code></span>`
+  ];
+  if (hops.length) {
+    parts.push(`<span class="log-hop">fail from ${from} → ${hops.join(" → ")}</span>`);
+  }
+  parts.push(`<span>→ state <b>${state}</b> (<code>${esc(label(state))}</code>)</span>`);
+  if (found.length) {
+    const hits = found.map(m => `#${m.id} “${esc(m.pat)}”`).join(", ");
+    parts.push(`<span class="log-emit">matched ${hits}${emitNodes.length > 1 ? " via output link" : ""}</span>`);
+  }
+  log.unshift(parts.join(" "));
+  pos++;
+  render();
+
+  if (pos >= chars.length) {
+    stop();
+    log.unshift(`<span class="log-step">DONE</span><span>Scanned <b>${chars.length}</b> chars · <b>${totalHops}</b> failure hops · <b>${matches.length}</b> matches.</span>`);
+    render();
+  }
+  return true;
+}
+
+function play() {
+  if (timer) { stop(); return; }
+  if (pos >= chars.length) build();
+  $("playLabel").textContent = "Pause";
+  $("playIcon").innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
+  const tick = () => { if (step()) timer = setTimeout(tick, 1400 / $("speed").value); };
+  timer = setTimeout(tick, 50);
+}
+
+function stop() {
+  clearTimeout(timer);
+  timer = null;
+  $("playLabel").textContent = "Play";
+  $("playIcon").innerHTML = `<polygon points="6 3 20 12 6 21 6 3"/>`;
+}
+
+// ---------- drawing ----------
+function layout(W, H) {
+  const leaves = [];
+  const order = v => {
+    const kids = [...nodes[v].children.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    if (!kids.length) leaves.push(v);
+    kids.forEach(([, c]) => order(c));
+  };
+  order(0);
+  const x = new Array(nodes.length), maxDepth = Math.max(1, ...nodes.map(n => n.depth));
+  leaves.forEach((v, i) => x[v] = i);
+  const fill = v => {
+    const kids = [...nodes[v].children.values()];
+    if (kids.length) { kids.forEach(fill); x[v] = kids.reduce((a, c) => a + x[c], 0) / kids.length; }
+  };
+  fill(0);
+  const mx = Math.max(54, Math.min(76, W * 0.08));
+  const top = 36, bottom = 52, span = Math.max(1, leaves.length - 1);
+  return nodes.map((n, v) => ({
+    x: leaves.length === 1 ? W / 2 : mx + (W - 2 * mx) * x[v] / span,
+    y: top + (H - top - bottom) * n.depth / maxDepth
+  }));
+}
+
+function curve(a, b, bend) {
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${(mx - dy / len * bend).toFixed(1)},${(my + dx / len * bend).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+}
+
+function shorten(a, b, r) {
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  return {x: b.x - dx / len * r, y: b.y - dy / len * r};
+}
+
+function drawGraph() {
+  const s = $("svg"), W = s.clientWidth, H = s.clientHeight;
+  if (!nodes.length || !W) { s.innerHTML = ""; return; }
+  const P = layout(W, H), r = nodes.length > 40 ? 11 : 15, showRoot = $("rootLinks").checked;
+  const hopSet = new Set(hops), emitSet = new Set(emitNodes);
+  const hopSources = new Set(hops.length ? [hopStart, ...hops.slice(0, -1)] : []);
+
+  let g = `<defs>
+    <marker id="af" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1L9,5L0,9z" fill="var(--fail)"/></marker>
+    <marker id="af-hot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1L9,5L0,9z" fill="var(--fail-hot)"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1L9,5L0,9z" fill="var(--deep)"/></marker>
+  </defs>`;
+
+  // 1. Goto trie edges
+  nodes.forEach((n, v) => {
+    if (!v) return;
+    const a = P[n.parent], b = P[v];
+    const activeEdge = v === state && pos > 0;
+    g += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${activeEdge ? "var(--deep)" : "var(--line-strong)"}" stroke-width="${activeEdge ? 2.6 : 1.7}"/>`;
+    const lx = (a.x + b.x) / 2 + (b.x >= a.x ? 8 : -8);
+    const ly = (a.y + b.y) / 2 + 4;
+    g += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${activeEdge ? "var(--deep)" : "var(--ink)"}">${esc(shown(n.ch))}</text>`;
+  });
+
+  // 2. Failure & output links
+  nodes.forEach((n, v) => {
+    if (!v) return;
+    const activeFail = hopSources.has(v);
+    if (n.fail !== 0 || showRoot || activeFail) {
+      const end = shorten(P[v], P[n.fail], r + 4);
+      const dist = Math.hypot(P[v].x - P[n.fail].x, P[v].y - P[n.fail].y);
+      const bend = Math.min(52, Math.max(24, dist * 0.25));
+      g += `<path d="${curve(P[v], end, bend)}" fill="none" stroke="${activeFail ? "var(--fail-hot)" : "var(--fail)"}" stroke-width="${activeFail ? 2.6 : 1.25}" stroke-dasharray="5 4" marker-end="url(#${activeFail ? "af-hot" : "af"})" opacity="${activeFail ? 1 : 0.72}"/>`;
+    }
+    if (n.out !== 0) {
+      const end = shorten(P[v], P[n.out], r + 4);
+      const dist = Math.hypot(P[v].x - P[n.out].x, P[v].y - P[n.out].y);
+      const bend = -Math.min(58, Math.max(28, dist * 0.28));
+      const activeOut = emitSet.has(v) && emitSet.has(n.out);
+      g += `<path d="${curve(P[v], end, bend)}" fill="none" stroke="var(--deep)" stroke-width="${activeOut ? 3 : 1.7}" stroke-dasharray="2.5 4" stroke-linecap="round" marker-end="url(#ao)" opacity="${activeOut ? 1 : 0.85}"/>`;
+    }
+  });
+
+  // 3. Nodes
+  nodes.forEach((n, v) => {
+    const p = P[v];
+    const cur = v === state && pos > 0;
+    const emit = emitSet.has(v);
+    const hop = hopSet.has(v);
+    const fill = cur ? "var(--hot)" : emit ? "var(--mint)" : hop ? "var(--fail-soft)" : "var(--surface)";
+    const stroke = hop ? "var(--fail-hot)" : emit ? "var(--deep)" : cur ? "var(--hot)" : "var(--ink)";
+    const sw = (hop || cur || emit) ? 2.5 : 1.6;
+    const info = `State ${v} · "${label(v)}"${v ? ` · fail → ${n.fail}` : ""}${n.out ? ` · out → ${n.out}` : ""}${n.outputs.length ? ` · matches ${n.outputs.map(i => "#" + i).join(", ")}` : ""}`;
+
+    g += `<g class="node-g" data-info="${esc(info)}">`;
+    if (cur) {
+      g += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r + 7}" fill="none" stroke="var(--deep)" stroke-width="2" opacity="0.45"/>`;
+    }
+    if (n.outputs.length) {
+      g += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r + 4}" fill="none" stroke="${emit ? "var(--deep)" : "var(--ink)"}" stroke-width="${emit ? 2.4 : 1.3}"/>`;
+    }
+    g += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    g += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="${r > 12 ? 13 : 11}" font-weight="700" fill="${cur ? "var(--hotink)" : "var(--ink)"}" style="stroke:none">${v}</text>`;
+    if (n.outputs.length) {
+      const tagText = n.outputs.map(i => "#" + i).join(" ");
+      if (n.children.size) {
+        g += `<text x="${(p.x - r - 8).toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--deep)">${tagText}</text>`;
+      } else {
+        g += `<text x="${p.x.toFixed(1)}" y="${(p.y + r + 19).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--deep)">${tagText}</text>`;
+      }
+    }
+    g += `<title>${esc(info)}</title></g>`;
+  });
+
+  s.innerHTML = g;
+}
+
+function drawTape() {
+  $("tape").innerHTML = chars.length
+    ? chars.map((c, i) => `<div class="cell ${i === pos - 1 ? "now" : i < pos ? "done" : ""}"><div class="ch">${esc(shown(c))}</div><div class="ix">${i}</div></div>`).join("")
+    : `<span class="field-hint">Enter a post to scan.</span>`;
+
+  const laneEnds = [];
+  const placed = [...matches].sort((a, b) => a.start - b.start || b.end - a.end).map(m => {
+    let lane = laneEnds.findIndex(e => e <= m.start);
+    if (lane < 0) { lane = laneEnds.length; laneEnds.push(0); }
+    laneEnds[lane] = m.end;
+    return {m, lane};
+  });
+  $("lanes").style.height = (laneEnds.length ? laneEnds.length * 28 : 0) + "px";
+  $("lanes").style.width = (chars.length * CELL_STRIDE) + "px";
+  $("lanes").innerHTML = placed.map(({m, lane}) =>
+    `<div class="bar" title="#${m.id} ${esc(m.pat)} [${m.start}, ${m.end})" style="left:${m.start * CELL_STRIDE}px;width:${Math.max(22, (m.end - m.start) * CELL_STRIDE - CELL_GAP)}px;top:${lane * 28}px">#${m.id} ${esc(m.pat)}</div>`).join("");
+
+  $("tapeMeta").textContent = chars.length
+    ? (pos >= chars.length ? `Complete · ${chars.length} / ${chars.length} read` : `Cursor at ${pos > 0 ? pos - 1 : 0} · ${pos} / ${chars.length} read`)
+    : "Empty post";
+
+  // Keep active cell visible inside horizontal tape scroll container
+  const box = $("tapeBox");
+  const nowCell = box.querySelector(".cell.now");
+  if (nowCell && box.scrollWidth > box.clientWidth) {
+    const targetLeft = nowCell.offsetLeft - box.clientWidth / 2 + CELL_STRIDE / 2;
+    box.scrollLeft = Math.max(0, targetLeft);
+  }
+}
+
+function render() {
+  drawGraph();
+  drawTape();
+  $("stateBadge").textContent = `State ${state} · "${label(state)}"`;
+  $("log").innerHTML = log.slice(0, 40).map(l => `<li>${l}</li>`).join("");
+  $("logCount").textContent = `${pos} ${pos === 1 ? "step" : "steps"}`;
+  $("matchCount").textContent = `${matches.length} found`;
+  $("mt").innerHTML = matches.length
+    ? matches.map(m => `<tr><td><span class="id-tag">#${m.id}</span></td><td><code>${esc(m.pat)}</code></td><td class="n">${m.start}</td><td class="n">${m.end}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="empty-cell">No matches reported yet.</td></tr>`;
+
+  const stats = [
+    [nodes.length, "States", false],
+    [patterns.length, "Patterns", false],
+    [`${pos}/${chars.length}`, "Read", false],
+    [totalHops, "Fail hops", false],
+    [matches.length, "Matches", true]
+  ];
+  $("stats").innerHTML = stats.map(([v, l, acc]) =>
+    `<div class="stat${acc ? " accent" : ""}"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("step").disabled = pos >= chars.length;
+}
+
+function loadPreset(name) {
+  $("patterns").value = PRESETS[name].p;
+  $("text").value = PRESETS[name].t;
+  build();
+}
+
+$("svg").addEventListener("mouseover", e => {
+  const node = e.target.closest(".node-g");
+  if (node) $("inspectBadge").textContent = node.dataset.info;
+});
+$("svg").addEventListener("mouseout", e => {
+  if (!e.relatedTarget || !e.relatedTarget.closest?.(".node-g")) {
+    $("inspectBadge").textContent = "Hover a state to inspect links";
+  }
+});
+
+$("speed").addEventListener("input", () => {
+  $("speedOut").textContent = `${$("speed").value}×`;
+});
+$("preset").addEventListener("change", e => loadPreset(e.target.value));
+$("build").addEventListener("click", build);
+$("step").addEventListener("click", () => { stop(); step(); });
+$("play").addEventListener("click", play);
+$("reset").addEventListener("click", build);
+$("fold").addEventListener("change", build);
+$("rootLinks").addEventListener("change", drawGraph);
+$("text").addEventListener("keydown", e => { if (e.key === "Enter") build(); });
+
+document.addEventListener("keydown", e => {
+  const tag = e.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    stop();
+    step();
+  } else if (e.key === " " && tag !== "BUTTON") {
+    e.preventDefault();
+    play();
+  }
+});
+
+const ro = new ResizeObserver(drawGraph);
+ro.observe($("svg"));
+
+loadPreset("textbook");
+for (let i = 0; i < 4; i++) step();   // open mid-scan, right after the first overlapping match
+}
+</script>
+</body>
+</html>
